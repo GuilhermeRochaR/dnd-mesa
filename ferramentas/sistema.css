@@ -1,0 +1,109 @@
+/* Cores e detalhes próprios da mesa de D&D 5e.
+   O motor (interface.html) usa as variáveis abaixo (--sangue = cor de destaque, --ouro = segundo destaque).
+   Aqui: o vermelho-dragão da capa, o pergaminho e o ouro dos tesouros. */
+:root {
+  --fundo: #0e0909;
+  --painel: #140b0b;
+  --painel2: #1d1111;
+  --linha: #3d2424;
+  --texto: #f1e6d6;
+  --suave: #bba48a;
+  --fraco: #74604e;
+  --sangue: #9b1c1f;
+  --sangue-vivo: #e0413a;
+  --ouro: #e8c15a;
+  --jogador: #221414;
+  --ok: #6fa35a;
+  --titulo: "Cinzel", Georgia, serif;
+  --serif: "Crimson Pro", Georgia, "Times New Roman", serif;
+}
+h1, .topo h1 { font-family: "Cinzel Decorative", "Cinzel", Georgia, serif; }
+
+/* dados: d20 em hexágono, d6 quadrado, d4 triângulo, d8 losango */
+.d10.lados20 { clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); width: 44px; height: 46px; padding-bottom: 0; }
+.d10.lados6 { clip-path: none; border-radius: 8px; width: 36px; height: 36px; padding-bottom: 0; }
+.d10.lados4 { clip-path: polygon(50% 0%, 100% 100%, 0% 100%); padding: 12px 0 0; }
+.d10.lados8 { clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); padding-bottom: 0; }
+.d10.lados10, .d10.lados12, .d10.ladosx { clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); padding-bottom: 0; }
+.d10.suc { background: linear-gradient(160deg, #e0544a, #7a1216); color: #fff; }
+.d10.dez { background: linear-gradient(160deg, #fff0a8, #c08f22); color: #2a1a05; }
+.d10.um { background: linear-gradient(160deg, #2c0d0d, #0d0303); color: #ff6a5a; }
+.d10.falhou { background: linear-gradient(160deg, #5a4c44, #2a221e); color: #e0d2c0; }
+.d10.neutro { background: linear-gradient(160deg, #f4e6c8, #a8895a); color: #231a0a; }
+.d10.dano { background: linear-gradient(160deg, #c9c2b8, #6c6258); color: #1a1410; }
+.d10.desc { opacity: .35; filter: grayscale(.7); transform: scale(.88); }
+.rol-res.sucesso { color: #f08070; }
+.rol-res.brilho { color: var(--ouro); text-shadow: 0 0 12px #e8c15a99; }
+.rol-res.critica { color: #ff5a4a; }
+
+/* vitais */
+.topo-vital { display: flex; gap: 12px; align-items: flex-start; }
+.topo-vital .vital { flex: 1; }
+.escudo-ca { flex: none; width: 58px; height: 66px; text-align: center; padding-top: 6px;
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); background: linear-gradient(170deg, #3a2a2a, #1a1010);
+  box-shadow: 0 0 0 2px var(--ouro) inset; }
+.escudo-ca small { display: block; font-family: var(--titulo); font-size: 11px; color: var(--suave); }
+.escudo-ca b { font-size: 24px; color: var(--ouro); line-height: 1; }
+.barra { height: 10px; border: 1px solid var(--linha); border-radius: 5px; background: #0b0606; overflow: hidden; margin-top: 4px; }
+.barra span { display: block; height: 100%; }
+.barra.pv span { background: linear-gradient(90deg, #7a1216, #e0413a); }
+.trilha .num .temp { color: #8fc0ff; font-style: normal; }
+.vital { margin-bottom: 12px; }
+.morte { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--suave); }
+.morte .bolas { display: inline-flex; gap: 3px; }
+.morte .bolas span { width: 11px; height: 11px; border-radius: 50%; border: 1px solid #888; }
+.morte .ok span.on { background: #7fbf6a; border-color: #7fbf6a; }
+.morte .ko span.on { background: #e0413a; border-color: #e0413a; }
+.estados { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.estado { padding: 2px 9px; border-radius: 11px; border: 1px solid #7a3a3a; color: #f3b8a8; font-size: 13.5px; background: #9b1c1f22; }
+.estado.grave { border-color: #e24b3f; color: #fff; background: #b0413e66; font-weight: 600; }
+.estado.cond { border-color: #6c6a3a; color: #e6e1a0; background: #6c6a3a22; }
+.estado.insp { border-color: var(--ouro); color: var(--ouro); background: #e8c15a18; }
+.derivados { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; color: var(--suave); margin-top: 8px; }
+.derivados b { color: var(--texto); margin-left: 3px; }
+
+/* atributos */
+.caracs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.caracq { border: 1px solid var(--linha); border-radius: 7px; background: var(--painel2); padding: 5px 4px; text-align: center; }
+.caracq .n { display: block; font-family: var(--titulo); font-size: 11.5px; color: var(--suave); letter-spacing: .08em; }
+.caracq b { display: block; font-size: 22px; color: var(--texto); line-height: 1.15; }
+.caracq small { display: inline-block; font-family: var(--mono); font-size: 11.5px; color: var(--fraco); border: 1px solid var(--linha); border-radius: 9px; padding: 0 6px; }
+.caracq .salv { display: block; font-style: normal; font-size: 11px; color: var(--fraco); margin-top: 2px; }
+.caracq .salv.prof { color: var(--ouro); }
+.dica-frac { margin-top: 6px; font-size: 12.5px; color: var(--fraco); font-family: var(--mono); }
+
+/* perícias, ataques, magia */
+.pericias { display: grid; grid-template-columns: 1fr; gap: 0; }
+.carac.pericia { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px dotted var(--linha); font-size: 14.5px; }
+.carac.pericia small { color: var(--fraco); font-size: 11.5px; }
+.carac.pericia.prof b { color: var(--ouro); }
+.carac.pericia .marca { font-style: normal; color: var(--ouro); margin-right: 5px; font-size: 10px; }
+.oculta-zero .carac.zero { display: none; }
+.arma { margin: 0 0 8px; font-size: 15px; }
+.arma .bonus { color: var(--ouro); font-family: var(--mono); font-size: 13.5px; }
+.arma .dano { color: var(--sangue-vivo); }
+.arma .suave, .suave { color: var(--suave); font-size: 13.5px; }
+.espacos { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+.esp { display: flex; align-items: center; gap: 3px; }
+.esp small { font-family: var(--titulo); color: var(--suave); font-size: 12px; margin-right: 2px; }
+.esp span { width: 12px; height: 12px; transform: rotate(45deg); border: 1px solid #6f9be0; }
+.esp span.on { background: #6f9be0; box-shadow: 0 0 6px #6f9be088; }
+.magia { font-size: 14.5px; padding: 2px 0; }
+.hab { padding: 5px 0; border-bottom: 1px dotted var(--linha); font-size: 15px; }
+.hab:last-child { border-bottom: 0; }
+.hab .efeito { color: var(--suave); font-size: 13.5px; margin-top: 2px; }
+
+/* resumo no celular */
+#hud .h-pv b { color: #f08a7a; } #hud .h-pm b { color: #9dbcf0; } #hud .h-def b { color: var(--ouro); }
+#hud .h-ferido { border-color: #5c2020; } #hud .h-ferido b { color: #f08a7a; }
+
+/* cartões de dados no chat */
+:root { --rol-topo: #261313; --rol-fundo: #120909; --rol-borda: #4d2a2a; --rol-texto: #f3e8d8; }
+.d10 { font-family: "Crimson Pro", Georgia, serif; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+
+/* acabamento */
+.barra { box-shadow: 0 1px 2px #0009 inset; }
+.barra span { position: relative; }
+.barra span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #ffffff50, #ffffff00 55%, #00000030); }
+.caracq { background: linear-gradient(170deg, #ffffff08, #ffffff00 60%), var(--painel2); border-color: color-mix(in srgb, var(--ouro) 18%, var(--linha));
+  box-shadow: 0 1px 0 #ffffff0a inset, 0 8px 18px -14px #000; }

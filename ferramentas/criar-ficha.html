@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criação de Personagem · D&amp;D 5ª edição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* IDEA a ficha montada como num livro de regras aberto: passos à esquerda, a escolha no meio, a ficha em pergaminho à direita
+   COLOUR fundo vinho escuro, vermelho-dragão para o escolhido, ouro para os números */
+:root{color-scheme:dark;--bg:#0e0909;--panel:#140b0b;--panel2:#1d1111;--line:#3d2424;--ink:#f1e6d6;--mut:#bba48a;--red:#9b1c1f;--red2:#e0413a;--ouro:#e8c15a;--alerta:#ff8a5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#2a1414,var(--bg));color:var(--ink);font:18px/1.5 "Crimson Pro",Georgia,serif;min-height:100vh}
+h1,h2,h3{font-family:"Cinzel",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-family:"Cinzel Decorative","Cinzel",serif;font-size:22px}
+h2{font-size:clamp(26px,3.6vw,38px)}
+h3{font-size:19px;margin:18px 0 8px;color:var(--ouro)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.top small{color:var(--mut)}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;gap:22px;max-width:1320px;margin:0 auto;padding:20px max(3vw,16px) 40px}
+.rail{display:flex;flex-direction:column;gap:4px;position:sticky;top:12px;align-self:start}
+.rail button{all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.rail button .n{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px}
+.rail button.on{background:var(--panel2);color:var(--ink)}
+.rail button.on .n{background:var(--red);border-color:var(--red2);color:#fff}
+.rail button.ok .n{border-color:var(--ouro);color:var(--ouro)}
+.page{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);min-height:520px}
+.lead{color:var(--mut);max-width:68ch}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],textarea,select{width:100%;font:inherit;color:var(--ink);background:#0a0606;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+textarea{min-height:70px;resize:vertical}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:10px}
+.card{all:unset;cursor:pointer;display:flex;flex-direction:column;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.card b{font-family:"Cinzel",serif;font-size:18px}
+.card span{color:var(--mut);font-size:15px}
+.card .big{color:var(--ouro);margin-top:4px;font-family:ui-monospace,monospace;font-size:12.5px}
+.card.on{border-color:var(--red2);box-shadow:inset 0 0 0 1px var(--red2);background:#2a1212}
+.detail{margin-top:16px;padding:14px 16px;border-left:3px solid var(--red2);background:#0a0606;border-radius:0 10px 10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;padding:4px 12px;border:1px solid var(--line);border-radius:99px;font-size:15.5px}
+.chip.on{background:var(--red);border-color:var(--red2);color:#fff}
+.chip.dim{opacity:.4;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{all:unset;cursor:pointer;padding:10px 18px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-family:"Cinzel",serif;font-size:15px}
+.btn.pri{background:linear-gradient(#b8282c,#7a1216);border-color:var(--red2);color:#fff}
+.atrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.atr{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel2);text-align:center}
+.atr b{font-family:"Cinzel",serif;display:block}
+.atr .tot{font-size:28px;color:var(--ouro);line-height:1.1}
+.atr small{color:var(--mut);display:block}
+.side{position:sticky;top:12px;align-self:start;background:linear-gradient(#f3e6c8,#e2cfa4);color:#2a1610;border-radius:10px;padding:16px 18px;box-shadow:0 10px 30px -10px #000}
+.side h2{font-size:22px}
+.side .s{color:#6b4a30;font-size:15px}
+.side .at{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.side .at div{border:1px solid #b89c64;border-radius:6px;text-align:center;padding:3px}
+.side .at small{display:block;font-size:10px;font-family:"Cinzel",serif}
+.side .at b{font-size:19px}
+.side .ln{display:flex;justify-content:space-between;border-bottom:1px dotted #b89c64;font-size:15.5px;padding:2px 0}
+.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a1212;border:1px solid var(--red2);padding:10px 18px;border-radius:9px;display:none;z-index:9}
+.aviso.on{display:block}
+pre{white-space:pre-wrap;background:#0a0606;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px;max-height:440px;overflow:auto}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.rail{flex-direction:row;flex-wrap:wrap;position:static}.side{position:static}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Dungeons &amp; Dragons <small>· criação de personagem</small></h1><small>Livro do Jogador, cap. 1 (p. 11-15)</small></div>
+<div class="app">
+ <nav class="rail" id="rail"></nav>
+ <main class="page" id="page"></main>
+ <aside class="side" id="side"></aside>
+</div>
+<div class="aviso" id="aviso"></div>
+<script>
+const AT=["For","Des","Con","Int","Sab","Car"];
+const AT_NOME={For:"Força",Des:"Destreza",Con:"Constituição",Int:"Inteligência",Sab:"Sabedoria",Car:"Carisma"};
+const PERICIAS=[["Acrobacia","Des"],["Adestrar Animais","Sab"],["Arcanismo","Int"],["Atletismo","For"],["Atuação","Car"],["Enganação","Car"],["Furtividade","Des"],["História","Int"],["Intimidação","Car"],["Intuição","Sab"],["Investigação","Int"],["Medicina","Sab"],["Natureza","Int"],["Percepção","Sab"],["Persuasão","Car"],["Prestidigitação","Des"],["Religião","Int"],["Sobrevivência","Sab"]];
+// raça: bônus, deslocamento (m), traços, idiomas, perícias, sub-raças
+const RACAS={
+ "Anão":{p:17,b:{Con:2},d:7.5,t:["Visão no Escuro (18 m)","Resiliência Anã: vantagem e resistência contra veneno","Treinamento Anão em Combate: machados e martelos","Especialização em Rochas"],i:["Comum","Anão"],
+  sub:{"Anão da Colina":{b:{Sab:1},t:["Tenacidade Anã: +1 PV por nível"],pv:1},"Anão da Montanha":{b:{For:2},t:["Treinamento Anão com Armaduras: leves e médias"]}},txt:"Robustos, teimosos e leais ao clã."},
+ "Elfo":{p:20,b:{Des:2},d:9,t:["Visão no Escuro (18 m)","Sentidos Aguçados: proficiente em Percepção","Ancestral Feérico: vantagem contra enfeitiçar; sono mágico não funciona","Transe: 4 horas bastam"],i:["Comum","Élfico"],per:["Percepção"],
+  sub:{"Alto Elfo":{b:{Int:1},t:["Treinamento Élfico com Armas","Truque: um truque de mago","Idioma extra"],truque:"Mago"},"Elfo da Floresta":{b:{Sab:1},d:10.5,t:["Treinamento Élfico com Armas","Pés Ligeiros: 10,5 m","Máscara da Natureza: esconde-se em vegetação leve"]},"Elfo Negro (Drow)":{b:{Car:1},t:["Visão no Escuro Superior (36 m)","Sensibilidade à Luz Solar","Magia Drow: Globos de Luz"]}},txt:"Graciosos, longevos, ligados à magia."},
+ "Halfling":{p:25,b:{Des:2},d:7.5,t:["Sortudo: rola de novo o 1 natural","Bravura: vantagem contra ficar amedrontado","Agilidade Halfling: passa pelo espaço de criaturas maiores"],i:["Comum","Halfling"],
+  sub:{"Pés-Leves":{b:{Car:1},t:["Furtividade Natural: esconde-se atrás de criaturas maiores"]},"Robusto":{b:{Con:1},t:["Resiliência dos Robustos: vantagem e resistência contra veneno"]}},txt:"Pequenos, alegres e surpreendentemente corajosos."},
+ "Humano":{p:28,b:{For:1,Des:1,Con:1,Int:1,Sab:1,Car:1},d:9,t:["Versátil: +1 em todos os valores"],i:["Comum","um idioma à escolha"],txt:"Ambiciosos e adaptáveis, estão por toda parte."},
+ "Draconato":{p:31,b:{For:2,Car:1},d:9,t:["Ancestral Dracônico (cor do dragão)","Arma de Sopro: 2d6, CD 8 + Con + proficiência, 1 vez por descanso","Resistência ao dano do seu ancestral"],i:["Comum","Dracônico"],txt:"Orgulhosos descendentes de dragões."},
+ "Gnomo":{p:34,b:{Int:2},d:7.5,t:["Visão no Escuro (18 m)","Esperteza Gnômica: vantagem em salvaguardas de Int, Sab e Car contra magia"],i:["Comum","Gnômico"],
+  sub:{"Gnomo da Floresta":{b:{Des:1},t:["Ilusionista Nato: truque Ilusão Menor","Falar com Bestas Pequenas"]},"Gnomo das Rochas":{b:{Con:1},t:["Conhecimento de Artífice","Engenhoqueiro: pequenos mecanismos"]}},txt:"Curiosos, inventivos e cheios de energia."},
+ "Meio-Elfo":{p:37,b:{Car:2},d:9,t:["Visão no Escuro (18 m)","Ancestral Feérico","Versatilidade em Perícia: 2 perícias à escolha"],i:["Comum","Élfico","um à escolha"],mais2:true,pericias2:true,txt:"Entre dois mundos, diplomatas natos."},
+ "Meio-Orc":{p:39,b:{For:2,Con:1},d:9,t:["Visão no Escuro (18 m)","Ameaçador: proficiente em Intimidação","Resistência Implacável: cai com 1 PV em vez de 0 (1 vez por descanso longo)","Ataques Selvagens: crítico corpo a corpo rola um dado de dano a mais"],i:["Comum","Orc"],per:["Intimidação"],txt:"Fortes, implacáveis e marcados pela fúria."},
+ "Tiefling":{p:41,b:{Int:1,Car:2},d:9,t:["Visão no Escuro (18 m)","Resistência Infernal: resistência a fogo","Legado Infernal: truque Taumaturgia"],i:["Comum","Infernal"],txt:"Herdeiros de um pacto infernal antigo."},
+};
+// classe: dado de vida, salvaguardas, perícias (n e lista), proficiências, conjuração, equipamento
+const CLASSES={
+ "Bárbaro":{p:45,dv:12,sv:["For","Con"],n:2,l:["Adestrar Animais","Atletismo","Intimidação","Natureza","Percepção","Sobrevivência"],arm:"leves, médias e escudos",armas:"simples e marciais",
+  car:[["Fúria","2 vezes por descanso longo, ação bônus: vantagem em testes de Força, +2 de dano corpo a corpo, resistência a concussão, cortante e perfurante"],["Defesa sem Armadura","sem armadura: CA = 10 + Des + Con"]],
+  eq:{arm:null,esc:false,ca:"barbaro",armas:["Machado grande","Machadinha"],itens:"2 machadinhas, pacote do aventureiro, 4 azagaias"},txt:"Fúria primitiva, muitos PV."},
+ "Bardo":{p:50,dv:8,sv:["Des","Car"],n:3,l:"todas",arm:"leves",armas:"simples, bestas de mão, espadas longas, rapieiras, espadas curtas",
+  car:[["Conjuração","magias de bardo com Carisma"],["Inspiração de Bardo (d6)","ação bônus: um aliado soma 1d6 num teste, ataque ou salvaguarda; Car vezes por descanso longo"]],
+  mag:{at:"Car",tr:2,mg:4,esp:2,lista:"Bardo"},eq:{arm:"Couro",armas:["Rapieira","Adaga"],itens:"pacote do diplomata, alaúde, adaga"},txt:"Música, palavras e magia."},
+ "Bruxo":{p:55,dv:8,sv:["Sab","Car"],n:2,l:["Arcanismo","Enganação","História","Intimidação","Investigação","Natureza","Religião"],arm:"leves",armas:"simples",
+  car:[["Patrono Transcendental","Arquifada, Corruptor ou Grande Antigo"],["Magia de Pacto","1 espaço de 1º nível; volta no descanso curto"]],
+  mag:{at:"Car",tr:2,mg:2,esp:1,lista:"Bruxo"},eq:{arm:"Couro",armas:["Besta leve","Adaga"],itens:"foco arcano, pacote do estudioso, 2 adagas, 20 virotes"},txt:"Poder emprestado de um patrono."},
+ "Clérigo":{p:62,dv:8,sv:["Sab","Car"],n:2,l:["História","Intuição","Medicina","Persuasão","Religião"],arm:"leves, médias e escudos",armas:"simples",
+  car:[["Conjuração","magias de clérigo com Sabedoria; prepara Sab + nível por dia"],["Domínio Divino","Vida, Luz, Conhecimento, Natureza, Tempestade, Enganação ou Guerra"]],
+  mag:{at:"Sab",tr:3,prep:true,esp:2,lista:"Clérigo"},eq:{arm:"Brunea",esc:true,armas:["Maça","Besta leve"],itens:"pacote do sacerdote, escudo, símbolo sagrado, 20 virotes"},txt:"Cura e proteção pela fé."},
+ "Druida":{p:70,dv:8,sv:["Int","Sab"],n:2,l:["Arcanismo","Adestrar Animais","Intuição","Medicina","Natureza","Percepção","Religião","Sobrevivência"],arm:"leves, médias e escudos (não de metal)",armas:"clavas, adagas, dardos, azagaias, maças, bordões, cimitarras, foices, fundas, lanças",
+  car:[["Druídico","a língua secreta dos druidas"],["Conjuração","magias de druida com Sabedoria; prepara Sab + nível por dia"]],
+  mag:{at:"Sab",tr:2,prep:true,esp:2,lista:"Druida"},eq:{arm:"Couro",esc:true,armas:["Cimitarra"],itens:"escudo de madeira, pacote do aventureiro, foco druídico"},txt:"A voz da natureza."},
+ "Feiticeiro":{p:76,dv:6,sv:["Con","Car"],n:2,l:["Arcanismo","Enganação","Intuição","Intimidação","Persuasão","Religião"],arm:"nenhuma",armas:"adagas, dardos, fundas, bordões, bestas leves",
+  car:[["Conjuração","magias de feiticeiro com Carisma"],["Origem de Feitiçaria","Linhagem Dracônica (CA 13 + Des, +1 PV/nível) ou Magia Selvagem"]],
+  mag:{at:"Car",tr:4,mg:2,esp:2,lista:"Feiticeiro"},eq:{arm:null,armas:["Besta leve","Adaga"],itens:"foco arcano, pacote do aventureiro, 2 adagas, 20 virotes"},txt:"Magia no sangue."},
+ "Guerreiro":{p:82,dv:10,sv:["For","Con"],n:2,l:["Acrobacia","Adestrar Animais","Atletismo","História","Intuição","Intimidação","Percepção","Sobrevivência"],arm:"todas e escudos",armas:"simples e marciais",
+  car:[["Estilo de Luta","Arquearia (+2 ataque à distância), Defesa (+1 CA), Duelismo (+2 dano com uma arma), Arma Grande, Proteção ou Duas Armas"],["Retomar o Fôlego","ação bônus: recupera 1d10 + nível PV; 1 vez por descanso curto"]],
+  eq:{arm:"Cota de malha",esc:true,armas:["Espada longa","Besta leve"],itens:"escudo, pacote do aventureiro, 20 virotes"},estilo:true,txt:"Mestre de todas as armas."},
+ "Ladino":{p:88,dv:8,sv:["Des","Int"],n:4,l:["Acrobacia","Atletismo","Atuação","Enganação","Furtividade","Intimidação","Intuição","Investigação","Percepção","Persuasão","Prestidigitação"],arm:"leves",armas:"simples, bestas de mão, espadas longas, rapieiras, espadas curtas",
+  car:[["Especialização","dobra a proficiência em 2 perícias"],["Ataque Furtivo (1d6)","uma vez por turno, +1d6 com vantagem ou aliado adjacente ao alvo (arma de acuidade ou à distância)"],["Gíria de Ladrão","linguagem secreta dos ladrões"]],
+  eq:{arm:"Couro",armas:["Rapieira","Arco curto","Adaga"],itens:"pacote do assaltante, 2 adagas, ferramentas de ladrão, aljava com 20 flechas"},esp:true,txt:"Furtividade, perícias e golpes precisos."},
+ "Mago":{p:93,dv:6,sv:["Int","Sab"],n:2,l:["Arcanismo","História","Intuição","Investigação","Medicina","Religião"],arm:"nenhuma",armas:"adagas, dardos, fundas, bordões, bestas leves",
+  car:[["Conjuração","grimório com 6 magias de 1º nível; prepara Int + nível por dia"],["Recuperação Arcana","1 vez por dia, no descanso curto, recupera espaços (nível ÷ 2)"]],
+  mag:{at:"Int",tr:3,mg:6,prep:true,esp:2,lista:"Mago"},eq:{arm:null,armas:["Bordão","Adaga"],itens:"bolsa de componentes, pacote do estudioso, grimório"},txt:"O estudioso das artes arcanas."},
+ "Monge":{p:101,dv:8,sv:["For","Des"],n:2,l:["Acrobacia","Atletismo","Furtividade","História","Intuição","Religião"],arm:"nenhuma",armas:"simples e espadas curtas",
+  car:[["Defesa sem Armadura","sem armadura nem escudo: CA = 10 + Des + Sab"],["Artes Marciais (d4)","golpes desarmados e armas de monge usam Destreza; ataque desarmado como ação bônus"]],
+  eq:{arm:null,ca:"monge",armas:["Espada curta","Desarmado (monge)","Dardo"],itens:"pacote do aventureiro, 10 dardos"},txt:"Disciplina, velocidade e Ki."},
+ "Paladino":{p:107,dv:10,sv:["Sab","Car"],n:2,l:["Atletismo","Intimidação","Intuição","Medicina","Persuasão","Religião"],arm:"todas e escudos",armas:"simples e marciais",
+  car:[["Sentido Divino","sente celestiais, corruptores e mortos-vivos (1 + Car vezes por descanso longo)"],["Cura pelas Mãos","reserva de 5 × nível PV para curar pelo toque"]],
+  eq:{arm:"Cota de malha",esc:true,armas:["Espada longa","Azagaia"],itens:"escudo, 5 azagaias, pacote do sacerdote, símbolo sagrado"},txt:"Guerreiro sagrado de um juramento."},
+ "Patrulheiro":{p:114,dv:10,sv:["For","Des"],n:3,l:["Adestrar Animais","Atletismo","Furtividade","Intuição","Investigação","Natureza","Percepção","Sobrevivência"],arm:"leves, médias e escudos",armas:"simples e marciais",
+  car:[["Inimigo Favorito","vantagem para rastrear e lembrar fatos de um tipo de criatura"],["Explorador Natural","especialista em um tipo de terreno"]],
+  eq:{arm:"Brunea",armas:["Arco longo","Espada curta"],itens:"2 espadas curtas, pacote do aventureiro, aljava com 20 flechas"},txt:"Caçador das fronteiras."},
+};
+const ARMADURAS={"Couro":{ca:11,max:99,t:"leve"},"Brunea":{ca:14,max:2,t:"média, desvantagem em Furtividade"},"Cota de malha":{ca:16,max:0,t:"pesada, Força 13, desvantagem em Furtividade"}};
+// arma: dado, tipo, propriedades, usa (F força, D destreza, A acuidade = o maior)
+const ARMAS={"Machado grande":["1d12","cortante","pesada, duas mãos","F"],"Machadinha":["1d6","cortante","leve, arremesso (6/18 m)","F"],"Rapieira":["1d8","perfurante","acuidade","A"],
+ "Adaga":["1d4","perfurante","acuidade, leve, arremesso (6/18 m)","A"],"Besta leve":["1d8","perfurante","munição (24/96 m), recarga, duas mãos","D"],"Maça":["1d6","concussão","","F"],
+ "Cimitarra":["1d6","cortante","acuidade, leve","A"],"Espada longa":["1d8","cortante","versátil (1d10)","F"],"Arco curto":["1d6","perfurante","munição (24/96 m), duas mãos","D"],
+ "Bordão":["1d6","concussão","versátil (1d8)","F"],"Espada curta":["1d6","perfurante","acuidade, leve","A"],"Desarmado (monge)":["1d4","concussão","artes marciais","A"],
+ "Dardo":["1d4","perfurante","acuidade, arremesso (6/18 m)","A"],"Azagaia":["1d6","perfurante","arremesso (9/36 m)","F"],"Arco longo":["1d8","perfurante","munição (45/180 m), pesada, duas mãos","D"]};
+const ANTECEDENTES={
+ "Acólito":{p:127,per:["Intuição","Religião"],c:"Abrigo dos Fiéis",po:15,i:2},"Artesão de Guilda":{p:128,per:["Intuição","Persuasão"],c:"Membro de Guilda",po:15,i:1,f:"ferramentas de artesão"},
+ "Artista":{p:129,per:["Acrobacia","Atuação"],c:"Pela Demanda Popular",po:15,f:"kit de disfarce, um instrumento"},"Charlatão":{p:131,per:["Enganação","Prestidigitação"],c:"Identidade Falsa",po:15,f:"kit de disfarce, kit de falsificação"},
+ "Criminoso":{p:132,per:["Enganação","Furtividade"],c:"Contato Criminal",po:15,f:"ferramentas de ladrão, um jogo"},"Eremita":{p:133,per:["Medicina","Religião"],c:"Descoberta",po:5,i:1,f:"kit de herbalismo"},
+ "Forasteiro":{p:134,per:["Atletismo","Sobrevivência"],c:"Andarilho",po:10,i:1,f:"um instrumento"},"Herói do Povo":{p:135,per:["Adestrar Animais","Sobrevivência"],c:"Hospitalidade Rústica",po:10,f:"ferramentas de artesão, veículos terrestres"},
+ "Marinheiro":{p:136,per:["Atletismo","Percepção"],c:"Passagem de Navio",po:10,f:"ferramentas de navegador, veículos aquáticos"},"Nobre":{p:137,per:["História","Persuasão"],c:"Posição de Privilégio",po:25,i:1,f:"um jogo"},
+ "Órfão":{p:138,per:["Furtividade","Prestidigitação"],c:"Segredos da Cidade",po:10,f:"kit de disfarce, ferramentas de ladrão"},"Sábio":{p:139,per:["Arcanismo","História"],c:"Pesquisador",po:10,i:2},
+ "Soldado":{p:140,per:["Atletismo","Intimidação"],c:"Patente Militar",po:10,f:"um jogo, veículos terrestres"},
+};
+const TR_ARC=["Amizade","Ataque Certeiro","Consertar","Espirro Ácido","Globos de Luz","Ilusão Menor","Luz","Mãos Mágicas","Mensagem","Prestidigitação","Proteção contra Lâminas","Raio de Fogo","Raio de Gelo","Rajada de Veneno","Toque Arrepiante","Toque Chocante"];
+const MAGIAS={
+ "Bardo":{t:["Amizade","Ataque Certeiro","Consertar","Globos de Luz","Ilusão Menor","Luz","Mãos Mágicas","Mensagem","Prestidigitação","Proteção contra Lâminas","Zombaria Viciosa"],
+  m:["Amizade Animal","Compreender Idiomas","Curar Ferimentos","Detectar Magia","Disfarçar-se","Enfeitiçar Pessoa","Escrita Ilusória","Falar com Animais","Fogo das Fadas","Heroísmo","Identificação","Imagem Silenciosa","Onda Trovejante","Palavra Curativa","Passos Longos","Perdição","Queda Suave","Riso Histérico de Tasha","Servo Invisível","Sono","Sussurros Dissonantes"]},
+ "Bruxo":{t:["Amizade","Ataque Certeiro","Ilusão Menor","Mãos Mágicas","Prestidigitação","Proteção contra Lâminas","Rajada de Veneno","Rajada Mística","Toque Arrepiante"],
+  m:["Armadura de Agathys","Braços de Hadar","Bruxaria","Compreender Idiomas","Enfeitiçar Pessoa","Escrita Ilusória","Proteção contra o Bem e Mal","Raio de Bruxa","Recuo Acelerado","Repreensão Infernal","Servo Invisível"]},
+ "Clérigo":{t:["Chama Sagrada","Consertar","Estabilizar","Luz","Orientação","Resistência","Taumaturgia"],
+  m:["Bênção","Comando","Criar ou Destruir Água","Curar Ferimentos","Detectar Magia","Detectar o Bem e Mal","Detectar Veneno e Doença","Escudo da Fé","Infringir Ferimentos","Palavra Curativa","Perdição","Proteção contra o Bem e Mal","Purificar Alimentos","Raio Guiador","Santuário"]},
+ "Druida":{t:["Bordão Místico","Chicote de Espinhos","Consertar","Criar Chamas","Druidismo","Orientação","Rajada de Veneno","Resistência"],
+  m:["Amizade Animal","Bom Fruto","Constrição","Criar ou Destruir Água","Curar Ferimentos","Detectar Magia","Detectar Veneno e Doença","Enfeitiçar Pessoa","Falar com Animais","Fogo das Fadas","Névoa Obscurecente","Onda Trovejante","Palavra Curativa","Passos Longos","Purificar Alimentos","Salto"]},
+ "Feiticeiro":{t:TR_ARC,m:["Armadura Arcana","Compreender Idiomas","Detectar Magia","Disfarçar-se","Enfeitiçar Pessoa","Escudo Arcano","Imagem Silenciosa","Leque Cromático","Mãos Flamejantes","Mísseis Mágicos","Névoa Obscurecente","Onda Trovejante","Orbe Cromática","Queda Suave","Raio Adoecente","Raio de Bruxa","Recuo Acelerado","Salto","Sono","Vitalidade Falsa"]},
+ "Mago":{t:TR_ARC,m:["Alarme","Área Escorregadia","Armadura Arcana","Compreender Idiomas","Convocar Familiar","Detectar Magia","Disco Flutuante de Tenser","Disfarçar-se","Enfeitiçar Pessoa","Escrita Ilusória","Escudo Arcano","Identificação","Imagem Silenciosa","Leque Cromático","Mãos Flamejantes","Mísseis Mágicos","Névoa Obscurecente","Onda Trovejante","Orbe Cromática","Passos Longos","Proteção contra o Bem e Mal","Queda Suave","Raio Adoecente","Raio de Bruxa","Recuo Acelerado","Riso Histérico de Tasha","Salto","Servo Invisível","Sono","Vitalidade Falsa"]},
+};
+const DESC={"Rajada Mística":"ataque mágico à distância, 1d10 de energia","Raio de Fogo":"ataque mágico, 1d10 de fogo","Chama Sagrada":"salvaguarda de Des ou 1d8 radiante","Zombaria Viciosa":"salvaguarda de Sab ou 1d4 psíquico e desvantagem",
+ "Toque Chocante":"1d8 elétrico; alvo perde a reação","Raio de Gelo":"1d8 de frio; −3 m de deslocamento","Orientação":"+1d4 num teste de habilidade (concentração)","Mãos Mágicas":"mão espectral que move objetos leves",
+ "Taumaturgia":"pequenos prodígios: voz trovejante, tremor, chamas","Luz":"objeto brilha como tocha por 1 hora","Bordão Místico":"bordão ou clava usa Sab e dá 1d8","Criar Chamas":"chama na mão; arremessa 1d8 de fogo",
+ "Mísseis Mágicos":"3 dardos que sempre acertam, 1d4+1 cada","Escudo Arcano":"reação: +5 na CA até o próximo turno","Armadura Arcana":"CA 13 + Des por 8 horas","Sono":"5d8 PV de criaturas adormecem",
+ "Curar Ferimentos":"toque cura 1d8 + mod","Palavra Curativa":"ação bônus, 18 m: cura 1d4 + mod","Bênção":"até 3 aliados somam 1d4 em ataques e salvaguardas","Raio Guiador":"4d6 radiante; próximo ataque com vantagem",
+ "Bruxaria":"+1d6 necrótico no alvo amaldiçoado","Mãos Flamejantes":"cone de 4,5 m, 3d6 de fogo","Onda Trovejante":"cubo de 4,5 m, 2d8 trovejante e empurra","Enfeitiçar Pessoa":"um humanoide fica amigável",
+ "Escudo da Fé":"+2 na CA (concentração)","Constrição":"plantas prendem criaturas (Força)","Fogo das Fadas":"contorna criaturas: ataques com vantagem","Heroísmo":"imune a medo e PV temporários","Repreensão Infernal":"reação: 2d10 de fogo em quem te feriu",
+ "Armadura de Agathys":"5 PV temporários e 5 de frio em quem bate","Braços de Hadar":"2d6 necrótico ao redor; sem reações","Detectar Magia":"sente magia a 9 m (ritual)","Santuário":"quem atacar o alvo precisa passar em Sab"};
+const ESTILOS={"Defesa":"+1 na CA usando armadura","Duelismo":"+2 de dano com arma numa mão só","Arquearia":"+2 nos ataques à distância","Arma Grande":"rola de novo 1 e 2 no dano de armas de duas mãos","Proteção":"reação: desvantagem no ataque contra aliado próximo (com escudo)","Combate com Duas Armas":"soma o modificador no dano do segundo ataque"};
+const TENDENCIAS=["Leal e Bom","Neutro e Bom","Caótico e Bom","Leal e Neutro","Neutro","Caótico e Neutro","Leal e Mau","Neutro e Mau","Caótico e Mau"];
+const PADRAO=[15,14,13,12,10,8];
+const CUSTO={8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9};
+const PASSOS=["Raça","Classe","Atributos","Antecedente e perícias","Magias","Toques finais","Ficha pronta"];
+const NOMES=["Thorin","Lia","Kaelen","Mirna","Bruenor","Seraphina","Dorian","Ysolde","Garrick","Nim","Tavi","Elora","Brom","Shandra"];
+
+let S={passo:0,raca:null,sub:null,classe:null,metodo:"padrao",base:{For:15,Des:14,Con:13,Int:12,Sab:10,Car:8},rolados:[],mais2:[],
+ antecedente:null,pericias:[],pericias2:[],especial:[],truques:[],magias:[],estilo:"Defesa",nome:"",jogador:"",tendencia:"Neutro e Bom",idade:"",divindade:"",
+ tracos:"",ideais:"",vinculos:"",defeitos:"",historia:""};
+try{const g=JSON.parse(localStorage.getItem("dndFicha")||"null");if(g)S=Object.assign(S,g)}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const js=s=>esc(s).replace(/'/g,"\\'");
+const sn=n=>(n>=0?"+"+n:String(n));
+const R=()=>RACAS[S.raca],SR=()=>R()&&R().sub&&S.sub?R().sub[S.sub]:null,C=()=>CLASSES[S.classe];
+const mod=v=>Math.floor((v-10)/2);
+function valores(){
+ const v=Object.assign({},S.base);
+ const r=R(),s=SR();
+ if(r)for(const k in r.b)v[k]+=r.b[k];
+ if(s)for(const k in s.b)v[k]+=s.b[k];
+ if(r&&r.mais2)S.mais2.slice(0,2).forEach(k=>{if(k!=="Car")v[k]+=1});
+ return v;
+}
+function salvar(){try{localStorage.setItem("dndFicha",JSON.stringify(S))}catch(e){}}
+function aviso(t){const a=$("#aviso");if(!a)return;a.textContent=t;a.classList.add("on");setTimeout(()=>a.classList.remove("on"),2600)}
+function profPericias(){
+ const ant=ANTECEDENTES[S.antecedente],r=R();
+ return [...new Set([...(r&&r.per||[]),...(ant?ant.per:[]),...S.pericias,...S.pericias2])];
+}
+function deslocamento(){const r=R(),s=SR();return (s&&s.d)||(r?r.d:9)}
+function pvMax(){const c=C(),v=valores();if(!c)return 0;return c.dv+mod(v.Con)+((SR()&&SR().pv)||0)}
+function ca(){
+ const c=C(),v=valores();if(!c)return 10+mod(v.Des);
+ let x;
+ if(c.eq.ca==="barbaro")x=10+mod(v.Des)+mod(v.Con);
+ else if(c.eq.ca==="monge")x=10+mod(v.Des)+mod(v.Sab);
+ else if(c.eq.arm){const a=ARMADURAS[c.eq.arm];x=a.ca+Math.min(mod(v.Des),a.max)}
+ else x=10+mod(v.Des);
+ if(c.eq.esc)x+=2;
+ if(c.estilo&&S.estilo==="Defesa"&&c.eq.arm)x+=1;
+ return x;
+}
+function ataques(){
+ const c=C(),v=valores();if(!c)return [];
+ return c.eq.armas.map(n=>{const a=ARMAS[n];
+  const m=a[3]==="F"?mod(v.For):a[3]==="D"?mod(v.Des):Math.max(mod(v.For),mod(v.Des));
+  let bon=m+2,dmg=m;
+  if(c.estilo&&S.estilo==="Arquearia"&&a[3]==="D")bon+=2;
+  if(c.estilo&&S.estilo==="Duelismo"&&a[3]!=="D"&&!/duas mãos/.test(a[2]))dmg+=2;
+  return [n,sn(bon),`${a[0]}${dmg?sn(dmg):""}`,a[1],a[2]];});
+}
+function nMagias(){const c=C(),v=valores();if(!c||!c.mag)return 0;if(c.mag.mg)return c.mag.mg;return Math.max(1,mod(v[c.mag.at])+1)}
+function render(){
+ salvar();
+ const rail=$("#rail");if(rail)rail.innerHTML=PASSOS.map((p,i)=>`<button class="${i===S.passo?"on":""} ${completo(i)?"ok":""}" onclick="ir(${i})"><span class="n">${i+1}</span>${p}</button>`).join("");
+ const page=$("#page");if(page)page.innerHTML=[pRaca,pClasse,pAtr,pAnt,pMag,pFinal,pPronta][S.passo]();
+ const side=$("#side");if(side)side.innerHTML=cartao();
+}
+function completo(i){const c=C();return [!!S.raca&&(!R().sub||!!S.sub),!!S.classe,true,!!S.antecedente&&c&&S.pericias.length===c.n,!c||!c.mag||(S.truques.length===c.mag.tr&&S.magias.length===nMagias()),!!S.nome,faltas().length===0][i]}
+function ir(i){S.passo=Math.max(0,Math.min(PASSOS.length-1,i));render();try{scrollTo(0,0)}catch(e){}}
+const navBtns=()=>`<div class="btns">${S.passo>0?`<button class="btn" onclick="ir(${S.passo-1})">← Voltar</button>`:""}${S.passo<PASSOS.length-1?`<button class="btn pri" onclick="ir(${S.passo+1})">Continuar →</button>`:""}<button class="btn" onclick="aleatTudo();render()">🎲 Sortear tudo</button></div>`;
+const bon=b=>Object.entries(b).map(([k,v])=>`${k} +${v}`).join(" · ");
+function pRaca(){
+ const r=R();
+ return `<h2>Escolha a raça</h2><p class="lead">A raça soma pontos aos valores de habilidade e dá traços especiais (cap. 2).</p>
+ <div class="cards">${Object.entries(RACAS).map(([n,x])=>`<button class="card ${S.raca===n?"on":""}" onclick="S.raca='${n}';S.sub=null;S.pericias2=[];S.mais2=[];render()"><b>${n}</b><span>${esc(x.txt)}</span><span class="big">${bon(x.b)}${x.mais2?" · +1 em dois":""} · ${String(x.d).replace(".",",")} m</span></button>`).join("")}</div>
+ ${r?`<div class="detail"><b>${esc(S.raca)}</b> (p. ${r.p}): ${r.t.map(esc).join("; ")}. Idiomas: ${r.i.join(", ")}.
+  ${r.sub?`<label>Sub-raça</label><div class="chips">${Object.entries(r.sub).map(([n,s])=>`<button class="chip ${S.sub===n?"on":""}" onclick="S.sub='${n}';render()">${n} (${bon(s.b)})</button>`).join("")}</div>${SR()?`<p>${SR().t.map(esc).join("; ")}.</p>`:""}`:""}
+  ${r.mais2?`<label>+1 em duas habilidades (fora Carisma)</label><div class="chips">${AT.filter(k=>k!=="Car").map(k=>`<button class="chip ${S.mais2.includes(k)?"on":""}" onclick="alterna('mais2','${k}',2)">${AT_NOME[k]}</button>`).join("")}</div>`:""}</div>`:""}
+ ${navBtns()}`;
+}
+function alterna(campo,v,max){const l=S[campo];if(l.includes(v))S[campo]=l.filter(x=>x!==v);else{if(l.length>=max){aviso(`No máximo ${max}.`);return}l.push(v)}render()}
+function pClasse(){
+ const c=C();
+ return `<h2>Escolha a classe</h2><p class="lead">A classe define o papel no grupo, o dado de vida, as proficiências e as características (cap. 3).</p>
+ <div class="cards">${Object.entries(CLASSES).map(([n,x])=>`<button class="card ${S.classe===n?"on":""}" onclick="S.classe='${n}';S.pericias=[];S.especial=[];S.truques=[];S.magias=[];render()"><b>${n}</b><span>${esc(x.txt)}</span><span class="big">d${x.dv} · salv. ${x.sv.join("/")}${x.mag?" · magia ("+x.mag.at+")":""}</span></button>`).join("")}</div>
+ ${c?`<div class="detail"><b>${esc(S.classe)}</b> (p. ${c.p}). Armaduras: ${esc(c.arm)}. Armas: ${esc(c.armas)}.<br>${c.car.map(x=>`<b>${esc(x[0])}</b>: ${esc(x[1])}`).join("<br>")}
+  ${c.estilo?`<label>Estilo de Luta</label><div class="chips">${Object.keys(ESTILOS).map(e=>`<button class="chip ${S.estilo===e?"on":""}" onclick="S.estilo='${e}';render()">${e}</button>`).join("")}</div><p class="lead">${esc(ESTILOS[S.estilo]||"")}</p>`:""}
+  <p class="lead">Equipamento inicial: ${esc([c.eq.arm,...c.eq.armas].filter(Boolean).join(", "))}; ${esc(c.eq.itens)}.</p></div>`:""}
+ ${navBtns()}`;
+}
+function pAtr(){
+ const v=valores();
+ const pontos=AT.reduce((s,k)=>s+(CUSTO[S.base[k]]??99),0);
+ const usados=S.metodo==="pontos"?"":"";
+ const opcoes=S.metodo==="padrao"?PADRAO:S.metodo==="rolar"?S.rolados:null;
+ const sel=k=>opcoes?`<select onchange="trocaValor('${k}',+this.value)">${opcoes.map((x,i)=>`<option value="${x}" ${S.base[k]===x?"selected":""}>${x}</option>`).join("")}</select>`
+  :`<div class="chips" style="justify-content:center"><button class="chip" onclick="ponto('${k}',-1)">−</button><b style="padding:4px 8px">${S.base[k]}</b><button class="chip" onclick="ponto('${k}',1)">+</button></div>`;
+ return `<h2>Valores de habilidade</h2><p class="lead">Três jeitos (p. 11-12): o <b>conjunto padrão</b> (15, 14, 13, 12, 10, 8), <b>rolar 4d6</b> descartando o menor, ou <b>27 pontos</b>. Depois somam os bônus da raça. Modificador = (valor − 10) ÷ 2.</p>
+ <div class="chips">${[["padrao","Conjunto padrão"],["rolar","Rolar 4d6"],["pontos","27 pontos"]].map(([m,t])=>`<button class="chip ${S.metodo===m?"on":""}" onclick="metodo('${m}')">${t}</button>`).join("")}</div>
+ ${S.metodo==="rolar"?`<p>Rolados: <b>${S.rolados.join(", ")}</b> <button class="chip" onclick="rolar();render()">rolar de novo</button></p>`:""}
+ ${S.metodo==="pontos"?`<p>Pontos gastos: <b>${pontos}</b>/27${pontos>27?' <b style="color:var(--alerta)">— passou!</b>':""}</p>`:""}
+ <div class="atrs">${AT.map(k=>`<div class="atr"><b>${AT_NOME[k]}</b>${sel(k)}<span class="tot">${v[k]}</span><small>mod ${sn(mod(v[k]))}${v[k]!==S.base[k]?` (raça ${sn(v[k]-S.base[k])})`:""}</small></div>`).join("")}</div>
+ ${C()?`<p class="lead">${S.classe}: o mais importante é ${C().mag?AT_NOME[C().mag.at]:AT_NOME[C().sv[0]]}; salvaguardas em ${C().sv.map(k=>AT_NOME[k]).join(" e ")}.</p>`:""}
+ ${navBtns()}`;
+}
+function metodo(m){S.metodo=m;if(m==="padrao"){const l=[...PADRAO];AT.forEach((k,i)=>S.base[k]=l[i])}else if(m==="rolar"){rolar()}else AT.forEach(k=>S.base[k]=8);render()}
+function rolar(){S.rolados=Array.from({length:6},()=>{const d=Array.from({length:4},()=>1+Math.floor(Math.random()*6));return d.reduce((a,b)=>a+b)-Math.min(...d)}).sort((a,b)=>b-a);AT.forEach((k,i)=>S.base[k]=S.rolados[i])}
+function trocaValor(k,x){const outro=AT.find(o=>o!==k&&S.base[o]===x);if(outro){S.base[outro]=S.base[k]}S.base[k]=x;render()}
+function ponto(k,d){const n=S.base[k]+d;if(n<8||n>15)return;S.base[k]=n;render()}
+function pAnt(){
+ const c=C(),ant=ANTECEDENTES[S.antecedente],r=R();
+ if(!c)return `<h2>Antecedente e perícias</h2><p class="lead">Escolha a classe primeiro.</p>${navBtns()}`;
+ const fixas=[...(r&&r.per||[]),...(ant?ant.per:[])];
+ const lista=c.l==="todas"?PERICIAS.map(p=>p[0]):c.l;
+ const chip=(p,campo,max,ok)=>{const on=S[campo].includes(p),fix=fixas.includes(p)&&!on;return `<button class="chip ${on?"on":""} ${fix||!ok?"dim":""}" onclick="${fix?"aviso('Você já tem essa perícia pelo antecedente ou pela raça.')":`alterna('${campo}','${js(p)}',${max})`}">${esc(p)}</button>`};
+ return `<h2>Antecedente e perícias</h2><p class="lead">O antecedente (cap. 4) dá 2 perícias, uma característica, ferramentas ou idiomas e o dinheiro inicial.</p>
+ <div class="cards">${Object.entries(ANTECEDENTES).map(([n,a])=>`<button class="card ${S.antecedente===n?"on":""}" onclick="S.antecedente='${n}';S.pericias=S.pericias.filter(p=>!ANTECEDENTES['${n}'].per.includes(p));render()"><b>${n}</b><span>${a.per.join(", ")}</span><span class="big">${esc(a.c)} · ${a.po} po</span></button>`).join("")}</div>
+ <h3>Perícias da classe: escolha ${c.n} (${S.pericias.length}/${c.n})</h3><div class="chips">${lista.map(p=>chip(p,"pericias",c.n,true)).join("")}</div>
+ ${r&&r.pericias2?`<h3>Meio-elfo: mais 2 perícias quaisquer (${S.pericias2.length}/2)</h3><div class="chips">${PERICIAS.map(p=>p[0]).filter(p=>!S.pericias.includes(p)).map(p=>chip(p,"pericias2",2,true)).join("")}</div>`:""}
+ ${c.esp?`<h3>Especialização: dobre a proficiência em 2 das suas perícias (${S.especial.length}/2)</h3><div class="chips">${profPericias().map(p=>`<button class="chip ${S.especial.includes(p)?"on":""}" onclick="alterna('especial','${js(p)}',2)">${esc(p)}</button>`).join("")}</div>`:""}
+ ${navBtns()}`;
+}
+function pMag(){
+ const c=C();
+ if(!c||!c.mag){const r=SR();return `<h2>Magias</h2><p class="lead">${S.classe?`O ${S.classe} não conjura magias no nível 1.`:"Escolha a classe primeiro."}${r&&r.truque?" Seu truque de alto elfo vai na ficha como característica (escolha com o Mestre).":""}</p>${navBtns()}`}
+ const L=MAGIAS[c.mag.lista],nm=nMagias();
+ const item=(m,campo,max)=>`<button class="chip ${S[campo].includes(m)?"on":""}" title="${esc(DESC[m]||"")}" onclick="alterna('${campo}','${js(m)}',${max})">${esc(m)}</button>`;
+ return `<h2>Magias</h2><p class="lead">${S.classe} conjura com <b>${AT_NOME[c.mag.at]}</b>. Nível 1: ${c.mag.tr} truques e ${c.mag.esp} espaço${c.mag.esp>1?"s":""} de 1º nível. ${c.mag.prep&&!c.mag.mg?`Prepara ${nm} magias de 1º nível (${AT_NOME[c.mag.at]} + nível); pode trocar a cada descanso longo.`:S.classe==="Mago"?`Grimório com 6 magias de 1º nível (prepara ${Math.max(1,mod(valores().Int)+1)} por dia).`:`Conhece ${nm} magias de 1º nível.`} Passe o mouse para ver o efeito; detalhes no cap. 11.</p>
+ <h3>Truques (${S.truques.length}/${c.mag.tr})</h3><div class="chips">${L.t.map(m=>item(m,"truques",c.mag.tr)).join("")}</div>
+ <h3>Magias de 1º nível (${S.magias.length}/${nm})</h3><div class="chips">${L.m.map(m=>item(m,"magias",nm)).join("")}</div>
+ ${navBtns()}`;
+}
+function pFinal(){
+ const campo=(k,rot,ph)=>`<label>${rot}</label><input type="text" value="${esc(S[k])}" placeholder="${esc(ph||"")}" oninput="S.${k}=this.value;salvar();const s=document.querySelector('#side');if(s)s.innerHTML=cartao()">`;
+ const area=(k,rot)=>`<label>${rot}</label><textarea oninput="S.${k}=this.value;salvar()">${esc(S[k])}</textarea>`;
+ return `<h2>Toques finais</h2><p class="lead">Nome, tendência e a personalidade (traços, ideais, vínculos e defeitos, p. 122-125). Eles rendem Inspiração quando bem interpretados.</p>
+ ${campo("nome","Nome","Thorin")}${campo("jogador","Seu nome (jogador)","")}
+ <label>Tendência</label><select onchange="S.tendencia=this.value;render()">${TENDENCIAS.map(t=>`<option ${S.tendencia===t?"selected":""}>${t}</option>`).join("")}</select>
+ ${campo("idade","Idade","")}${campo("divindade","Divindade (se houver)","")}
+ ${area("tracos","Traços de personalidade")}${area("ideais","Ideais")}${area("vinculos","Vínculos")}${area("defeitos","Defeitos")}${area("historia","História")}${navBtns()}`;
+}
+function faltas(){
+ const c=C(),r=R();
+ const pts=AT.reduce((s,k)=>s+(CUSTO[S.base[k]]??99),0);
+ return [!S.raca&&"raça",r&&r.sub&&!S.sub&&"sub-raça",r&&r.mais2&&S.mais2.length!==2&&"os +1 do meio-elfo",!S.classe&&"classe",!S.antecedente&&"antecedente",
+  c&&S.pericias.length!==c.n&&`${c.n} perícias da classe`,r&&r.pericias2&&S.pericias2.length!==2&&"2 perícias do meio-elfo",c&&c.esp&&S.especial.length!==2&&"2 especializações",
+  c&&c.mag&&S.truques.length!==c.mag.tr&&"truques",c&&c.mag&&S.magias.length!==nMagias()&&"magias de 1º nível",S.metodo==="pontos"&&pts>27&&"pontos demais nos atributos",!S.nome&&"nome"].filter(Boolean);
+}
+function pPronta(){
+ const f=faltas();
+ return `<h2>Ficha pronta</h2>${f.length?`<p style="color:var(--alerta)">Falta: ${f.join(", ")}.</p>`:'<p class="lead">Tudo certo. Envie para a mesa ou copie o texto.</p>'}
+ <div class="btns">${NA_MESA?'<button class="btn pri" onclick="enviarParaMesa()">Enviar para a mesa</button>':""}<button class="btn" onclick="copiar()">Copiar ficha</button><button class="btn" onclick="baixar()">Baixar .md</button></div>
+ <pre>${esc(markdown())}</pre>${navBtns()}`;
+}
+function cartao(){
+ const v=valores(),c=C();
+ return `<h2>${esc(S.nome||"Seu personagem")}</h2><div class="s">${[S.sub||S.raca,S.classe,"nível 1",S.antecedente].filter(Boolean).join(" · ")}</div>
+ <div class="at">${AT.map(k=>`<div><small>${k.toUpperCase()}</small><b>${sn(mod(v[k]))}</b><small>${v[k]}</small></div>`).join("")}</div>
+ <div class="ln"><span>Pontos de Vida</span><b>${pvMax()||"—"}</b></div><div class="ln"><span>Classe de Armadura</span><b>${ca()}</b></div>
+ <div class="ln"><span>Iniciativa</span><b>${sn(mod(v.Des))}</b></div><div class="ln"><span>Deslocamento</span><b>${String(deslocamento()).replace(".",",")} m</b></div>
+ <div class="ln"><span>Proficiência</span><b>+2</b></div>
+ <div style="margin-top:8px;font-size:14.5px">${profPericias().map(esc).join(" · ")}</div>`;
+}
+function markdown(){
+ const v=valores(),r=R()||RACAS["Humano"],c=C()||CLASSES["Guerreiro"],sr=SR();
+ const ant=ANTECEDENTES[S.antecedente]||ANTECEDENTES["Soldado"],nomeAnt=S.antecedente||"Soldado";
+ const prof=new Set(profPericias()),esp=new Set(S.especial);
+ const sv=c.sv;
+ const tr=[...(r.t||[]),...(sr?sr.t:[])];
+ const linhasAt=AT.map(k=>{const m=mod(v[k]),p=sv.includes(k);return `| ${AT_NOME[k]} | ${v[k]} | ${sn(m)} | ${sn(m+(p?2:0))}${p?" (P)":""} |`});
+ const linhasPer=PERICIAS.map(([n,a])=>{const p=prof.has(n),e=esp.has(n);return `| ${n} | ${a} | ${sn(mod(v[a])+(e?4:p?2:0))} | ${e?"E":p?"P":""} |`});
+ const percPassiva=10+mod(v.Sab)+(esp.has("Percepção")?4:prof.has("Percepção")?2:0);
+ const mg=c.mag;
+ const magia=mg?[`- Atributo de conjuração: ${AT_NOME[mg.at]}   - CD das magias: ${8+2+mod(v[mg.at])}   - Ataque mágico: ${sn(2+mod(v[mg.at]))}`,
+  `- Espaços de magia: 1º ${mg.esp}/${mg.esp}`,"| Magia | Nível | Notas |","|---|---|---|",
+  ...S.truques.map(m=>`| ${m} | truque | ${DESC[m]||""} |`),...S.magias.map(m=>`| ${m} | 1 | ${DESC[m]||""} |`)]
+  :["- Atributo de conjuração: —   - CD das magias: —   - Ataque mágico: —","- Espaços de magia: nenhum","| Magia | Nível | Notas |","|---|---|---|"];
+ const carac=[...tr.map(t=>{const [a,...b]=t.split(": ");return `| ${a} | ${sr&&sr.t.includes(t)?S.sub:S.raca||"Humano"} | ${b.join(": ")||"—"} |`}),
+  ...c.car.map(x=>`| ${x[0]} | ${S.classe||"Guerreiro"} | ${x[1]} |`),
+  c.estilo?`| Estilo de Luta: ${S.estilo} | ${S.classe||"Guerreiro"} | ${ESTILOS[S.estilo]} |`:"",
+  `| ${ant.c} | ${nomeAnt} | característica do antecedente (p. ${ant.p}) |`].filter(Boolean);
+ const atq=ataques();
+ return `# Ficha — ${S.nome||"Aventureiro sem nome"}
+
+- Jogador: ${S.jogador}            - Campanha:
+- Raça: ${S.sub||S.raca||"Humano"}            - Classe: ${S.classe||"Guerreiro"}
+- Nível: 1              - Experiência: 0
+- Antecedente: ${nomeAnt}            - Tendência: ${S.tendencia}
+- Idade: ${S.idade}            - Divindade: ${S.divindade}
+
+## Atributos (Mod = (valor − 10) ÷ 2; teste = d20 + Mod; P = proficiente na salvaguarda)
+| Atributo | Valor | Mod | Salvaguarda |
+|---|---|---|---|
+${linhasAt.join("\n")}
+
+## Vitais
+- Pontos de Vida máx.: ${pvMax()}   atual: ${pvMax()}   temporários: 0
+- Dados de Vida: 1d${c.dv} (restam 1)
+- Classe de Armadura: ${ca()}
+- Iniciativa: ${sn(mod(v.Des))}   - Deslocamento: ${String(deslocamento()).replace(".",",")} m
+- Bônus de Proficiência: +2
+- Percepção passiva: ${percPassiva}
+- Inspiração: não
+- Condições: nenhuma
+- Exaustão: 0
+- Salvaguardas contra a morte: sucessos 0   falhas 0
+- Dinheiro: ${ant.po} po
+
+## Perícias (P = proficiente; E = especialização, dobra a proficiência)
+| Perícia | Atributo | Bônus | Prof |
+|---|---|---|---|
+${linhasPer.join("\n")}
+
+## Ataques (bônus já somado: Mod + proficiência)
+| Arma | Ataque | Dano | Tipo | Propriedades |
+|---|---|---|---|---|
+${atq.map(a=>`| ${a.join(" | ")} |`).join("\n")}
+
+## Magia
+${magia.join("\n")}
+
+## Características e talentos
+| Característica | Origem | Efeito |
+|---|---|---|
+${carac.join("\n")}
+
+## Proficiências e idiomas
+- Armaduras: ${c.arm}${sr&&/Armaduras/.test(sr.t.join())?" (e leves e médias pela raça)":""}
+- Armas: ${c.armas}
+- Ferramentas: ${ant.f||"—"}
+- Idiomas: ${[...r.i,...(ant.i?[`${ant.i} à escolha (antecedente)`]:[])].join(", ")}
+
+## Equipamento
+- Armadura: ${c.eq.arm||"nenhuma"}${c.eq.esc?" e escudo":""}
+- Armas: ${c.eq.armas.join(", ")}
+- Outros: ${c.eq.itens}
+
+## Personalidade
+- Traços: ${S.tracos}
+- Ideais: ${S.ideais}
+- Vínculos: ${S.vinculos}
+- Defeitos: ${S.defeitos}
+
+## História
+${S.historia}
+`;
+}
+const sorteia=l=>l[Math.floor(Math.random()*l.length)];
+function embaralha(l){return l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function aleatTudo(){
+ S.raca=sorteia(Object.keys(RACAS));const r=R();S.sub=r.sub?sorteia(Object.keys(r.sub)):null;
+ S.mais2=r.mais2?embaralha(AT.filter(k=>k!=="Car")).slice(0,2):[];
+ S.classe=sorteia(Object.keys(CLASSES));const c=C();
+ // conjunto padrão, o maior na habilidade principal da classe
+ const principal=c.mag?c.mag.at:c.sv[0];
+ const ordem=[principal,...embaralha(AT.filter(k=>k!==principal))];
+ S.metodo="padrao";ordem.forEach((k,i)=>S.base[k]=PADRAO[i]);
+ S.antecedente=sorteia(Object.keys(ANTECEDENTES));
+ const fixas=[...(r.per||[]),...ANTECEDENTES[S.antecedente].per];
+ const lista=(c.l==="todas"?PERICIAS.map(p=>p[0]):c.l).filter(p=>!fixas.includes(p));
+ S.pericias=embaralha(lista).slice(0,c.n);
+ // se a lista da classe não tiver opções que bastem, completa com quaisquer
+ if(S.pericias.length<c.n)S.pericias.push(...embaralha(PERICIAS.map(p=>p[0]).filter(p=>!fixas.includes(p)&&!S.pericias.includes(p))).slice(0,c.n-S.pericias.length));
+ S.pericias2=r.pericias2?embaralha(PERICIAS.map(p=>p[0]).filter(p=>!fixas.includes(p)&&!S.pericias.includes(p))).slice(0,2):[];
+ S.especial=c.esp?embaralha(profPericias()).slice(0,2):[];
+ S.estilo=sorteia(Object.keys(ESTILOS));
+ if(c.mag){const L=MAGIAS[c.mag.lista];S.truques=embaralha(L.t).slice(0,c.mag.tr);S.magias=embaralha(L.m).slice(0,nMagias())}else{S.truques=[];S.magias=[]}
+ S.nome=sorteia(NOMES);S.tendencia=sorteia(TENDENCIAS);S.idade=String(16+Math.floor(Math.random()*60));S.passo=PASSOS.length-1;
+}
+async function copiar(){try{await navigator.clipboard.writeText(markdown());aviso("Ficha copiada!")}catch(e){aviso("Não consegui copiar: selecione o texto e copie.")}}
+function arquivo(ext){return (S.nome||"personagem").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-")+ext}
+// ---------- aberto pela mesa (interface.py): envia a ficha direto, sem copiar e colar ----------
+let NA_MESA=false;
+if(/^https?:$/.test(location.protocol)){
+ fetch('/api/modo').then(r=>r.ok?r.json():null).then(j=>{if(j&&'grupo' in j){NA_MESA=true;if(typeof render==='function')render()}}).catch(()=>{});
+}
+async function enviarParaMesa(){
+ const h={'Content-Type':'application/json','X-Mesa':'1'};
+ const tok=localStorage.getItem('grupoToken');if(tok)h['X-Token']=tok;const chv=localStorage.getItem('grupoChave');if(chv)h['X-Chave']=chv;
+ try{
+  const r=await fetch('/api/enviar-ficha',{method:'POST',headers:h,body:JSON.stringify({markdown:markdown()})});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){aviso('Entre na mesa primeiro (na outra janela) e tente de novo.');return}
+  if(!r.ok||j.erro){aviso(j.erro||'A mesa recusou a ficha.');return}
+  if(window.opener&&!window.opener.closed){
+   window.opener.postMessage({tipo:'ficha-enviada',resposta:j},location.origin);
+   aviso('Ficha enviada! Ela já está na mesa. Esta janela vai fechar.');
+   setTimeout(()=>{window.close()},1800);
+  }else{aviso('Ficha enviada! Voltando para a mesa…');setTimeout(()=>{location.href='/'},1800)}
+ }catch(e){aviso('Não consegui falar com a mesa: use Copiar ficha.')}
+}
+function baixar(){
+ try{const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([markdown()],{type:'text/markdown'}));x.download=arquivo('.md');document.body.appendChild(x);x.click();x.remove()}catch(e){aviso('Download bloqueado: use Copiar ficha.')}
+}
+render();
+</script>
+</body>
+</html>
