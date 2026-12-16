@@ -10,7 +10,7 @@ então dá pra parar e continuar em qualquer dia.
 2. Rode o instalador. O Windows pode avisar "O Windows protegeu o computador" (o instalador não tem assinatura
    digital): clique em **Mais informações → Executar assim mesmo**.
 3. No assistente:
-   - **Modelos de IA local** (voz do Narrador e microfone): marque para baixar agora, ou deixe para depois.
+   - **Modelos de IA local** (microfone e imagens offline): marque para baixar agora, ou deixe para depois.
      Dá para baixar a qualquer hora pela engrenagem **⚙ → Modelos de IA local** da mesa.
    - **Livro de regras**: indique o seu `livro.pdf` e, se tiver, o `livro.txt` (o livro não vem junto: tem direitos autorais).
 4. Uma janela azul instala sozinha o que faltar: Python 3.12, Git, Claude Code e os pacotes.
@@ -19,18 +19,18 @@ então dá pra parar e continuar em qualquer dia.
 6. Para jogar: atalho **D&D** (Menu Iniciar ou Área de Trabalho).
 
 **Atualizações automáticas:** toda vez que você abre a mesa pelo atalho, ela procura uma versão nova no GitHub
-e se atualiza sozinha. A sua campanha, as fichas, o livro, as vozes dos PNJs e as configurações nunca são tocados.
+e se atualiza sozinha. A sua campanha, as fichas, o livro e as configurações nunca são tocados.
 
 ## Para quem desenvolve: publicar atualizações
 
 Esta pasta é o repositório. A atualização automática **não roda aqui** (só nas cópias instaladas, que têm a pasta `.instalacao/`).
 - Mudou algo? Faça o commit e o *Push* no **GitHub Desktop**. Pronto: quem instalou recebe na próxima vez que abrir a mesa.
-- Nunca vão para o GitHub (veja `.gitignore`): `campanha/`, fichas, `livro.pdf`/`livro.txt`, `vozes.json`,
-  `config-interface.json`, `regras-da-casa.md`, músicas e o ambiente do Chatterbox.
+- Nunca vão para o GitHub (veja `.gitignore`): `campanha/`, fichas, `livro.pdf`/`livro.txt`, 
+  `config-interface.json`, `regras-da-casa.md` e as músicas.
 - Gerar o instalador de novo (só se mudar a pasta `instalador/`; não precisa a cada atualização):
   `py -3.12 instalador/compilar.py --publicar` (precisa do Inno Setup 6 e do GitHub CLI logado: `gh auth login`).
 - **Motor compartilhado:** as mesas de Vampiro, Lobisomem, Chamado de Cthulhu, Mighty Blade e D&D usam o mesmo motor (interface, grupo,
-  voz, trilha, notas, itens, combate, atualização, testes). O que é próprio de D&D fica em `ferramentas/sistema.py`,
+  microfone, imagens, trilha, notas, itens, combate, atualização, testes). O que é próprio de D&D fica em `ferramentas/sistema.py`,
   `sistema.js`, `sistema.css`, `glossario.js`, `rolar.py`, `criar-ficha.html`, `CLAUDE.md`, `regras/`, `modelos/`,
   `personagens/ficha-modelo.md` e `testes/sistema_teste.py`. Para mudar o motor, mude numa mesa e, na pasta `RPG`,
   rode `py -3.12 sincronizar_motor.py --de DnD` (copia para as outras); depois `Testar.bat` em cada uma.
@@ -42,20 +42,12 @@ Esta pasta é o repositório. A atualização automática **não roda aqui** (s�
    de armas e armaduras estão também em `regras/resumo.md`, e o Mestre
    lê as outras direto do PDF.
 
-1. **Python 3.12** — baixe em python.org (versão 3.12, não a 3.13: o Kokoro ainda não instala nela).
+1. **Python 3.12** — baixe em python.org (versão 3.12).
    Na instalação, marque "Add python.exe to PATH". Teste no terminal: `py -3.12 --version`
-2. **Voz (Kokoro)** — no terminal:
-   ```
-   py -3.12 -m pip install kokoro soundfile sounddevice
-   ```
-   Na primeira vez que falar, ele baixa o modelo de voz (~330 MB) da internet. Depois disso funciona offline.
-   Roda bem no processador. (Opcional, pra usar a RTX 5060: instale o PyTorch com CUDA 12.8:
-   `py -3.12 -m pip install torch --index-url https://download.pytorch.org/whl/cu128`)
 3. **Teste as ferramentas** dentro desta pasta:
    ```
    py -3.12 ferramentas/rolar.py teste 5 --cd 15 --motivo "teste"
    py -3.12 ferramentas/rolar.py ataque 5 --ca 13 --dano "1d8+3" --motivo "espada longa"
-   py -3.12 ferramentas/falar.py --teste
    ```
    A primeira fala demora (baixa o modelo); as seguintes levam alguns segundos para gerar.
    Se o comando `py -3.12` não funcionar no seu PC, troque por `python` no `CLAUDE.md`.
@@ -69,8 +61,8 @@ Tudo se faz pela janela da mesa, com botões no topo:
 - **Personagem**: **Criar um personagem novo** abre o assistente de personagem passo a passo; no fim, **Enviar para a mesa** e
   a ficha aparece sozinha. Também dá para escolher uma ficha que já existe.
 - **Jogar em grupo**: abre a mesa para os amigos na hora, sem fechar nada (veja abaixo).
-- **⚙ Configurações**: Narrador (Claude ou DeepSeek), **Voz do Narrador** e **Microfone**. Os dois começam
-  **desligados**; ligue ali quando quiser (precisam dos modelos de IA local, que se baixam na mesma janela).
+- **⚙ Configurações**: Narrador (Claude ou DeepSeek), **Ilustrações** e **Microfone**. Começam
+  **desligados**; ligue ali quando quiser (os modelos de IA local se baixam na mesma janela).
 
 Ao abrir, a mesa pergunta **qual campanha jogar**: as solo e as em grupo aparecem separadas, com o resumo de onde a história parou
 e o personagem que você usava. Dá para começar uma campanha nova, solo ou em grupo, ali mesmo.
@@ -109,7 +101,6 @@ Um de vocês é o **anfitrião**: o Claude roda no PC dele, e o uso sai da conta
      as ações continuam na rodada. O anfitrião toca em **Fechar rodada** para tentar de novo.
    - **Combate:** uma faixa acima da rodada mostra a ordem pela DES, de quem é a vez e como cada um está.
    - **📜 Resumo até aqui** (aba Dúvidas): o Narrador resume a história só com o que o seu personagem sabe.
-7. Voz do Narrador e trilha tocam no PC do anfitrião. Para todos ouvirem, compartilhe o áudio numa chamada (Discord etc.).
 8. Para voltar a jogar sozinho: **Convidar → Encerrar o grupo** (o link deixa de funcionar).
 
 A conversa do grupo fica em `campanha/chat-grupo.jsonl`, separada do modo solo. Opções avançadas: `Grupo.bat --rede`
@@ -143,8 +134,7 @@ também aceita conexões pela rede local ou Tailscale; `Grupo.bat --sem-tunel` n
 ## Jogar várias mesas no mesmo PC
 
 Cada mesa usa as suas portas (Vampiro 8765, Lobisomem 8766, Cthulhu 8767, Mighty Blade 8768, D&D 8769), então dá para deixar mais de uma aberta.
-A voz natural (Chatterbox, ~5 GB) é instalada uma vez só: se esta mesa não tiver a sua, ela usa a de uma mesa
-vizinha na mesma pasta (`RPG/Vampiro`, por exemplo). Kokoro, Whisper, Python e Claude Code servem para todas.
+O Whisper, as imagens offline, o Python e o Claude Code são instalados uma vez só e servem para todas as mesas.
 
 ## Como jogar
 
@@ -155,24 +145,17 @@ vizinha na mesma pasta (`RPG/Vampiro`, por exemplo). Kokoro, Whisper, Python e C
    (se a ficha já estiver em `personagens/`, ele só confere e segue para a primeira cena).
 4. Nas próximas vezes: **"Vamos continuar a campanha."**
 5. Comandos úteis durante o jogo:
-   - `com voz` / `sem voz` (a voz começa desligada; também liga na engrenagem ⚙ da interface)
    - `(pergunta fora do jogo)` — entre parênteses, ex.: `(quantos espaços de magia eu tenho?)`
    - `fim da sessão` — ele resume, dá a experiência de cada um e deixa o gancho anotado
 6. Dica: aperte **Shift+Tab** pra deixar o Claude Code aceitar edições automaticamente; assim ele não
-   pede confirmação toda vez que atualizar a ficha. Os comandos de dados e voz já estão liberados em `.claude/settings.json`.
+   pede confirmação toda vez que atualizar a ficha. Os comandos de dados já estão liberados em `.claude/settings.json`.
 
-## Jogar falando (microfone + Whisper)
+## Jogar falando (botão 🎤)
 
-Instalação (uma vez): `py -3.12 -m pip install faster-whisper sounddevice keyboard`
-(o modelo do Whisper, ~1,6 GB, baixa sozinho na primeira vez; roda na placa de vídeo se o PyTorch CUDA estiver instalado).
-
-1. Ligue o microfone na engrenagem ⚙ da mesa (ou dê dois cliques em **`Microfone.bat`**). Uma janelinha fica por cima,
-   no canto da tela, e passa a abrir sozinha junto com a mesa. Para desligar, use a engrenagem.
-2. Com a janela do jogo em foco, aperte **F9** e fale: a transcrição aparece na janelinha.
-3. Aperte **F9** de novo: o texto é colado e enviado. **F10** cancela.
-   Desmarque "Enviar sozinho" se quiser revisar antes de apertar Enter.
-- Se o Ctrl+V não colar no seu terminal: `pyw -3.12 ferramentas/microfone.py --digitar`.
-- Outra tecla: `pyw -3.12 ferramentas/microfone.py --tecla f8`. Erros ficam em `ferramentas/microfone.log`.
+Toque no **🎤** ao lado da caixa de texto, fale e toque de novo: o texto aparece na caixa, já corrigido, para você revisar e enviar.
+Com o **Whisper** instalado (⚙ → Modelos de IA local → Microfone), a fala de cada aparelho vem para o PC do anfitrião
+e a placa de vídeo transcreve; é o padrão. Sem ele (ou com "Botão 🎤 transcreve neste PC" desligado), o 🎤 usa o
+reconhecimento de voz do navegador (Chrome, Edge, Safari).
 
 ## O que tem aqui
 
@@ -184,8 +167,6 @@ Instalação (uma vez): `py -3.12 -m pip install faster-whisper sounddevice keyb
 | `regras/livro.pdf` e `livro.txt` | O livro e o texto dele para busca (as tabelas em imagem só no PDF) |
 | `regras/resumo.md`, `indice-livro.md` | Resumo das regras e mapa de páginas |
 | `ferramentas/rolar.py` | Dados de verdade: d20 com vantagem, ataques, dano, contra a morte (log em `campanha/rolagens.log`) |
-| `ferramentas/falar.py`, `voz_servidor.py`, `vozes.json` | Voz local com Chatterbox ou Kokoro (o servidor fica aberto com o modelo carregado; abre sozinho na primeira fala; `falar.py --desligar` fecha) |
-| `ferramentas/microfone.py`, `Microfone.bat` | Aperte para falar (Whisper offline) |
 | `Iniciar.bat` | Atalho principal: procura atualização e abre a mesa |
 | `Testar.bat`, `testes/` | Testa a mesa inteira em ~30 s numa cópia descartável (Narrador falso: não gasta o plano nem mexe na campanha) |
 | `ferramentas/combate.py` | Painel de combate da interface (o Mestre usa) |
@@ -193,31 +174,10 @@ Instalação (uma vez): `py -3.12 -m pip install faster-whisper sounddevice keyb
 | `campanhas-salvas/`, `modelos/` | Campanhas guardadas e os arquivos em branco de uma campanha nova |
 | `ferramentas/criar-ficha.html` | Assistente de criação de personagem (abre no navegador; gera também o PDF da ficha) |
 
-## A voz do Narrador
-
-**Pela internet (recomendado):** em ⚙ → Voz do Narrador, escolha **OpenAI** (ótima e barata) ou **ElevenLabs**
-(a mais natural) e cole a chave da sua conta. A voz toca no navegador de cada jogador, no celular também, sem
-chamada no Discord; cada um liga ou desliga em "Ouvir a voz do Narrador". O Narrador usa a voz escolhida ali, e cada
-personagem ganha uma voz própria sozinho (feminina ou masculina). Para fixar a voz de um personagem, ponha no
-`ferramentas/vozes.json` o campo `"openai": "nome-da-voz"` ou `"elevenlabs": "id-da-voz"`. O serviço cobra pelo texto
-falado; erros aparecem na tela e em `campanha/fala.log`.
+## Falar em vez de digitar
 
 **Falar em vez de digitar:** o botão 🎤 ao lado da caixa de texto usa o reconhecimento de voz do navegador
 (Chrome, Edge e Safari; no Firefox o botão não aparece). Toque, fale e toque de novo; revise e envie.
-
-**No PC, sem internet (IA local, mais robótica):**
-- Motor principal: **Chatterbox** (mais natural, com emoção), instalado à parte em `ferramentas/.venv-chatterbox`
-  (PyTorch com CUDA 12.8 + `chatterbox-tts`). Reserva automática: **Kokoro** (mais rápido e robótico).
-  Para trocar, mude `"_motor"` em `ferramentas/vozes.json` para `"kokoro"` ou `"chatterbox"` e rode
-  `py -3.12 ferramentas/falar.py --desligar` (a próxima fala abre o motor novo).
-- A voz de cada personagem vem de uma gravação de referência de ~10 s em `ferramentas/vozes-ref/`
-  (campo `ref` no `vozes.json`). As atuais foram geradas pelo Kokoro; uma gravação humana limpa
-  (sem música, sem eco) deixa a voz bem mais natural.
-- O Mestre marca a interpretação no texto falado: emoção por trecho e `(pausa)`, `(suspiro)`, `(risada)`…
-  (lista em `ferramentas/voz_marcas.py`). Esses marcadores não são lidos.
-- O Chatterbox usa ~3,5 GB da placa de vídeo; com o Whisper do microfone, uns 6 GB. Feche jogos pesados ao jogar.
-  Com mais de uma mesa aberta, o servidor de voz é um só (o da primeira que falar).
-- A primeira palavra leva ~3 s; erros ficam em `campanha/fala.log`.
 
 ## Uso
 Uma sessão longa e falada gasta bastante do limite do plano. Se bater no limite, é só esperar renovar:

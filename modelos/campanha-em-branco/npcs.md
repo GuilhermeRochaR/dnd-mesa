@@ -8,5 +8,4 @@ Formato de cada entrada (curto):
 - Sabe (e o que esconde):
 - Relação com os heróis:
 - Números que importam (CA, PV, ataques, ND; ou a página do Manual dos Monstros):
-- Voz (vozes.json):
 - Última aparição: sessão N

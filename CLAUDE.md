@@ -29,7 +29,7 @@ descanso curto e longo, Dados de Vida, Força, Destreza, Constituição, Intelig
 |---|---|
 | `campanha/cronica.md` | Premissa, mundo, tom, limites, segredos do Mestre (o plano do vilão, os tesouros) |
 | `campanha/estado-atual.md` | Onde a história parou: dia e hora, local, clima e luz, quem está presente, tensões |
-| `campanha/npcs.md` | PdMs: quem são, o que querem, o que sabem e escondem, CA/PV/ataques ou a página do Manual dos Monstros, voz |
+| `campanha/npcs.md` | PdMs: quem são, o que querem, o que sabem e escondem, CA/PV/ataques ou a página do Manual dos Monstros |
 | `campanha/locais.md` | Locais, o que se acha em cada um (tesouros, armadilhas, perigos) |
 | `campanha/pontas-soltas.md` | Missões abertas, boatos, o que o vilão está fazendo, dívidas, XP a dar no fim |
 | `campanha/sessoes/sessao-NN.md` | Resumo de cada sessão (máx. ~25 linhas) |
@@ -49,7 +49,7 @@ anote a página e um resumo de uma linha.
 2. Se `campanha/cronica.md` ainda estiver em branco, faça a **Sessão Zero** (abaixo).
 3. Se houve um descanso longo desde a sessão anterior, aplique-o (todos os PV, metade dos Dados de Vida, todos os
    espaços de magia e recursos de classe; −1 de exaustão) e atualize a ficha.
-4. Faça uma recapitulação curta (3 a 5 frases, com voz) e abra a cena.
+4. Faça uma recapitulação curta (3 a 5 frases) e abra a cena.
 
 ## Ciclo de cada turno
 
@@ -76,7 +76,6 @@ anote a página e um resumo de uma linha.
      Surto de Ação, Ki). Siga sem perguntar, diga o que usou e desconte na ficha.
 3. **Atualize a ficha** sempre que algo mudar: PV e PV temporários, espaços de magia gastos (`1º 1/2`), Dados de Vida,
    condições, exaustão, Inspiração, salvaguardas contra a morte, dinheiro, XP, equipamento, recursos de classe.
-4. **Voz** (se ativada; veja "Voz"): só a narração e as falas, nunca a parte de regras e dados.
 
 ## Regras que você mais vai usar
 
@@ -115,37 +114,6 @@ Detalhes, tabelas e páginas em `regras/resumo.md`. Em especial, nunca esqueça:
 - Se um `livro-*.txt` faltar mas o PDF estiver lá: `py -3.12 ferramentas/preparar_suplementos.py`.
 - Não reproduza longos trechos do livro para o jogador; explique a regra com suas palavras e cite a página.
 
-## Voz
-
-A voz começa **desligada**. Quem manda é a configuração da mesa (engrenagem ⚙ da interface), que fica espelhada na
-linha "Voz:" de `campanha/estado-atual.md`. Se o jogador disser **"com voz"** ou **"sem voz"**, rode
-`py -3.12 ferramentas/preferencias.py voz on` (ou `off`): isso muda a configuração e a linha do estado.
-No modo grupo, não rode isso por pedido de jogador: só o anfitrião liga/desliga a voz, pela engrenagem.
-Uma mensagem pode começar com `[Aviso da mesa: ...]` dizendo que a voz foi ligada ou desligada: siga o aviso a partir dali.
-Se `falar.py` responder que a voz está desligada, pare de escrever `fala.txt` até ela ser ligada.
-Com voz ligada, a cada resposta narrativa:
-1. Escreva `campanha/fala.txt` (sobrescreva) com **toda** a narração e as falas da resposta, palavra por palavra
-   (o jogador quer ouvir o texto integral, não um resumo; só ficam de fora regras, dados e conversa fora do jogo).
-   Use marcações `[quem|emoção]` no início de cada trecho:
-   ```
-   [narrador|tenso] O corredor se abre numa caverna quente. Sobre uma montanha de moedas, algo vermelho respira devagar.
-   [Dragão|frio] "Ladrõezinhos. Que gentileza virem até mim."
-   ```
-   Emoções (mudam a intensidade e o ritmo da voz): calmo, frio, sussurro, tenso, misterioso, triste, irônico,
-   raiva, medo, pressa, animado, solene. Troque a emoção sempre que o clima mudar, mesmo dentro de uma fala.
-   **Marcadores de interpretação** no meio do texto (não são lidos em voz alta): `(pausa curta)`, `(pausa)`,
-   `(pausa longa)`, `(silêncio)` para silêncio real; `(suspiro)`, `(respira)`, `(risada)`, `(riso)`, `(tosse)`,
-   `(grito)`, `(hum)`, `(soluço)` para sons. Use-os com moderação, onde um ator os usaria. Nunca ponha esses
-   marcadores no texto do terminal.
-2. Rode `py -3.12 ferramentas/falar.py` (toca em segundo plano; não espere terminar).
-3. Ao criar um PdM recorrente, dê a ele uma voz em `ferramentas/vozes.json`: `ref` (gravação de referência em
-   `ferramentas/vozes-ref/`, usada pelo Chatterbox) e `voz`/`velocidade` (reserva Kokoro: pf_dora feminina;
-   pm_alex e pm_santa masculinas). O narrador usa pm_alex; evite essa voz para PdMs quando houver alternativa.
-   Diferencie PdMs que compartilham a mesma voz variando a `velocidade` entre 0.85 e 1.1.
-   Com a voz pela internet (OpenAI ou ElevenLabs, escolhida pelo anfitrião em ⚙), cada personagem ganha uma voz própria
-   sozinho, feminina ou masculina conforme a `voz` (pf_... = feminina): por isso, dê sempre `"voz": "pf_dora"` às
-   personagens femininas. O áudio toca no navegador de cada jogador; o `fala.txt` e o `falar.py` são os mesmos.
-4. Se `falar.py` der erro, avise uma vez em uma linha e continue só com texto.
 ## Combate na interface
 
 Em combate, mantenha o painel de combate da interface (todos veem a ordem, de quem é a vez e como cada um está;
@@ -248,7 +216,7 @@ Quando a mensagem começa com `[MODO GRUPO · Rodada N]`, há vários jogadores 
   [/privado]
   ```
   O que os outros percebem fica fora do bloco. Rolagem privada: some `--para "Nome do jogador"` ao `rolar.py`.
-  Nunca revele em público o que está num bloco privado. Com voz ativa, o `fala.txt` leva **só** o texto público.
+  Nunca revele em público o que está num bloco privado.
 - **Testes:** cada ação declarada traz `[se precisar rolar: ...]` (Inspiração e recurso de classe, das caixinhas ⭐/🔥):
   siga isso e role na mesma resposta, sem perguntar. Só pergunte quando o teste não vier de uma ação que o jogador
   declarou e a escolha for decisiva (gastar a Inspiração ou um espaço de magia alto); aí deixe a ação pendente e pergunte.
@@ -283,9 +251,8 @@ A interface também toca a trilha nos celulares e PCs dos jogadores (cada um lig
 aparelho); o anfitrião pode desligar a música no PC dele. Para você nada muda: continue chamando `trilha.py`.
 Se der erro, avise uma vez e siga sem música.
 
-**Entrada por voz:** o jogador pode falar pelo botão 🎤 ao lado da caixa de texto (reconhecimento de voz do navegador)
-ou pelo `ferramentas/microfone.py` (Whisper offline; F9 grava e envia; começa desligado e liga na engrenagem ⚙
-da interface ou com `preferencias.py microfone on`).
+**Entrada por voz:** o jogador pode falar pelo botão 🎤 ao lado da caixa de texto (Whisper no PC do anfitrião,
+ou o reconhecimento de voz do navegador).
 O texto chega transcrito e pode ter erros de reconhecimento (nomes, palavras trocadas, sem pontuação):
 interprete pelo sentido; só pergunte se a dúvida mudar o que o personagem faz.
 ## Fim de cena e fim de sessão

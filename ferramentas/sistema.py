@@ -48,6 +48,7 @@ PALAVRAS_SENHA = ["dragão", "masmorra", "d20", "taverna", "grifo", "beholder", 
 ESTILO_IMAGEM = ("classic Dungeons and Dragons fantasy illustration, oil painting, heroic adventurers, dramatic "
                  "lighting, detailed fantasy setting, no text, no letters")
 GENERO_DESENHO = "ilustração de livro de D&D (pintura a óleo de fantasia heroica)"
+TOM_IMAGEM = "cor"   # ilustrações na tela: "pb" (preto e branco), "sepia" (gravura antiga) ou "cor" (como vieram)
 
 # microfone (Whisper): termos do jogo para ele acertar a grafia
 VOCABULARIO = ("Dungeons & Dragons, Mestre, d20, vantagem, desvantagem, Classe de Armadura, CD, salvaguarda, "
