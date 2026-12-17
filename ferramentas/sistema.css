@@ -92,6 +92,27 @@ h1, .topo h1 { font-family: "Cinzel Decorative", "Cinzel", Georgia, serif; }
 .hab { padding: 5px 0; border-bottom: 1px dotted var(--linha); font-size: 15px; }
 .hab:last-child { border-bottom: 0; }
 .hab .efeito { color: var(--suave); font-size: 13.5px; margin-top: 2px; }
+/* magias por nível: título com os espaços ao lado; cada magia com etiquetas e o efeito embaixo */
+.mg-nivel { margin-top: 8px; }
+.mg-nivel h4 { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; font-family: var(--titulo); font-size: 12.5px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--suave); font-weight: 600; }
+.mg-nivel h4 small { text-transform: none; letter-spacing: 0; color: var(--fraco); font-size: 12px; font-weight: 400; }
+.mg-nivel h4 .esp { margin-left: auto; }
+.esp small { order: 9; margin: 0 0 0 4px; font-family: var(--mono); font-size: 11.5px; color: var(--fraco); }
+.mg-nivel .magia { padding: 5px 0; border-bottom: 1px dotted var(--linha); }
+.mg-nivel .magia:last-child { border-bottom: 0; }
+.mg-topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.mg-etqs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.mg-etq { font-style: normal; font-size: 11.5px; color: var(--suave); border: 1px solid var(--linha); border-radius: 9px; padding: 0 7px; white-space: nowrap; }
+.mg-efeito { color: var(--suave); font-size: 13.5px; margin-top: 1px; }
+/* características: usos como bolinhas, ao lado do nome */
+.hab-topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.hab-topo .origem { font-size: 12.5px; }
+.usos { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.usos > span { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--ouro); }
+.usos > span.on { background: var(--ouro); box-shadow: 0 0 5px #e8c15a88; }
+.usos small { font-family: var(--mono); font-size: 11.5px; color: var(--fraco); margin-left: 2px; }
+
 
 /* resumo no celular */
 #hud .h-pv b { color: #f08a7a; } #hud .h-pm b { color: #9dbcf0; } #hud .h-def b { color: var(--ouro); }

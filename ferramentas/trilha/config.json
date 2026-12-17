@@ -10,6 +10,11 @@
     "sagrado": "calmo",
     "cidade": "calmo",
     "natureza": "calmo",
-    "triste": "calmo"
+    "triste": "calmo",
+    "taverna": "cidade",
+    "masmorra": "tensao",
+    "viagem": "natureza",
+    "chefe": "combate",
+    "vitoria": "calmo"
   }
 }

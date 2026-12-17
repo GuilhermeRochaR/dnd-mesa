@@ -3,7 +3,7 @@ TRILHA SONORA DA MESA
 Coloque músicas (mp3, ogg, wav ou flac) na pasta de cada clima. O Mestre troca o clima sozinho a cada cena.
 Várias faixas numa pasta = elas se alternam; uma faixa só = ela fica em loop.
 Prefira faixas instrumentais, sem voz (para não brigar com a narração), de 2 a 6 minutos.
-O instalador já compõe duas faixas para cada clima (ferramentas/compor_trilha.py); as suas tocam junto com elas.
+O instalador já compõe quatro faixas para cada clima (ferramentas/compor_trilha.py); as suas tocam junto com elas.
 
 Pastas (e o que procurar):
   calmo     - estrada tranquila, acampamento, conversa sem perigo        (busca: "medieval calm", "fantasy ambient")
@@ -17,3 +17,8 @@ Pastas (e o que procurar):
   ritual    - magia arcana, culto, invocação                              (busca: "ritual", "arcane ambient")
   triste    - perda, luto, despedida                                       (busca: "sad lute", "melancholy")
   horror    - o mal antigo à vista: lich, demônio, dragão desperto         (busca: "dark drone", "horror")
+  taverna   - taverna, estalagem, festa, música e canecas                (busca: "tavern music", "medieval folk")
+  masmorra  - masmorra, caverna, cripta: pedra, gotas e correntes       (busca: "dungeon ambience")
+  viagem    - estrada, caravana, montaria, viagem longa                  (busca: "medieval travel", "adventure folk")
+  chefe     - a luta contra o chefe, o dragão, o vilão                  (busca: "epic boss battle")
+  vitoria   - vitória, recompensa, missão cumprida                       (busca: "victory fanfare", "triumphant")

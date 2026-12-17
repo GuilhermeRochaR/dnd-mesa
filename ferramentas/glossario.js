@@ -86,6 +86,44 @@ const GLOSSARIO = {
   "Monge": "Artes marciais e Ki; Defesa sem Armadura (10 + Des + Sab); d8 (p. 101).",
   "Paladino": "Guerreiro sagrado de um juramento: Cura pelas Mãos, Destruição Divina; d10 (p. 107).",
   "Patrulheiro": "Caçador e explorador: Inimigo Favorito, Explorador Natural; d10 (p. 114).",
+  // Perícias (cap. 7, p. 176-180): teste = d20 + modificador do atributo + proficiência (se for proficiente)
+  "Atletismo": "Força. Escalar, saltar longe, nadar contra a correnteza, agarrar e escapar de agarrão, empurrar (p. 176).",
+  "Acrobacia": "Destreza. Manter o equilíbrio (gelo, corda bamba, convés balançando), cambalhotas, cair de pé, escapar de agarrão se esgueirando (p. 177).",
+  "Furtividade": "Destreza. Esconder-se, passar pelos guardas sem ser notado, chegar perto sem ser visto nem ouvido. Contra a Percepção de quem procura (p. 177).",
+  "Prestidigitação": "Destreza. Truques de mão: bater carteira, plantar algo no bolso de alguém, esconder um objeto na roupa, pegar algo sem o dono notar (p. 178).",
+  "Arcanismo": "Inteligência. Saber sobre magias, itens mágicos, símbolos arcanos, tradições mágicas, os planos e quem vive neles (p. 178).",
+  "História": "Inteligência. Lembrar de fatos históricos, pessoas lendárias, reinos antigos, guerras, disputas e civilizações perdidas (p. 178).",
+  "Investigação": "Inteligência. Procurar pistas e deduzir: achar o objeto escondido, ver como algo foi quebrado, o ponto fraco de um túnel, o mecanismo da armadilha. Diferente de Percepção (notar o que está à vista) (p. 179).",
+  "Natureza": "Inteligência. Saber sobre terreno, plantas, animais, clima e os ciclos da natureza (p. 179).",
+  "Religião": "Inteligência. Saber sobre deuses, ritos e orações, hierarquias religiosas, símbolos sagrados e cultos secretos (p. 179).",
+  "Adestrar Animais": "Sabedoria. Acalmar um animal, evitar que a montaria se assuste, perceber o que um animal quer, manobras arriscadas montado (p. 179).",
+  "Intuição": "Sabedoria. Perceber as verdadeiras intenções de alguém, notar uma mentira, prever o próximo movimento, pela linguagem do corpo e da fala (p. 179).",
+  "Medicina": "Sabedoria. Estabilizar quem está morrendo (CD 10, sem gastar cura) e diagnosticar doenças (p. 179).",
+  "Percepção": "Sabedoria. Ver, ouvir e notar: a conversa atrás da porta, o vulto na janela, o orc escondido no mato. A Percepção passiva é 10 + o bônus, para o que se nota sem procurar (p. 179).",
+  "Sobrevivência": "Sabedoria. Seguir rastros, caçar, guiar o grupo em terra selvagem, prever o tempo, evitar areia movediça e outros perigos naturais (p. 179).",
+  "Atuação": "Carisma. Entreter uma plateia: música, dança, teatro, contar histórias. Também serve para ganhar a vida com isso nos dias de folga (p. 179).",
+  "Enganação": "Carisma. Esconder a verdade de forma convincente: mentir, disfarçar intenções, blefar, trapacear no jogo, enrolar um guarda (p. 179).",
+  "Intimidação": "Carisma. Influenciar com ameaças, hostilidade ou violência: arrancar informação, fazer bandidos desistirem da briga (p. 180).",
+  "Persuasão": "Carisma. Influenciar com tato, boa educação e boa-fé: convencer o camareiro do rei, negociar a paz, pedir um favor, inspirar uma multidão (p. 180).",
+  "Atributo de conjuração": "O atributo das suas magias (Bardo, Bruxo, Feiticeiro e Paladino: Carisma; Clérigo, Druida e Patrulheiro: Sabedoria; Mago: Inteligência). Entra na CD das magias e no ataque mágico (p. 179-180).",
+  "Talento": "Habilidade especial escolhida no lugar de aumentar valores de habilidade (nos níveis 4, 8, 12, 16 e 19), se o Mestre usar a regra opcional de talentos (p. 166).",
+  "Usos": "Quantas vezes ainda dá para usar a característica antes de recuperar.",
+  // Armas: propriedades (p. 147-148)
+  "Acuidade": "Na jogada de ataque e de dano, você escolhe usar o modificador de Força ou o de Destreza (p. 147).",
+  "Leve": "Arma pequena e fácil de manejar: dá para lutar com duas armas leves, atacando com a segunda como ação bônus (sem somar o modificador no dano) (p. 148).",
+  "Arremesso": "Dá para arremessar a arma num ataque à distância, usando o mesmo modificador do corpo a corpo. Os números são a distância normal e a máxima (com desvantagem) (p. 148).",
+  "Versátil": "Pode ser usada com uma ou duas mãos; com duas, o dano é o que aparece entre parênteses (p. 148).",
+  "Pesada": "Criaturas Pequenas têm desvantagem nos ataques com ela (p. 148).",
+  "Duas mãos": "Precisa das duas mãos para atacar (p. 148).",
+  "Alcance (arma)": "Acrescenta 1,5 m ao seu alcance corpo a corpo, inclusive para ataques de oportunidade (p. 147).",
+  "Munição": "Só ataca à distância se tiver munição; cada ataque gasta uma, e metade dá para recuperar depois da luta, procurando 1 minuto (p. 148).",
+  "Recarga": "Só dispara uma munição por ação, ação bônus ou reação, mesmo com vários ataques (p. 148).",
+  "Distância": "Dois números: até o primeiro, ataque normal; até o segundo, com desvantagem; além disso, não alcança (p. 148).",
+  "Nível": "O nível do personagem: sobe com a experiência (300 XP o 2º, 900 o 3º, 2.700 o 4º, 6.500 o 5º). Cada nível dá Pontos de Vida e novas características da classe (p. 15).",
+  "Características de classe": "O que a classe, a raça, o antecedente e os talentos dão ao personagem. Algumas têm usos contados, que voltam no descanso curto ou longo.",
+  "Proficiências": "Armaduras, armas, ferramentas e idiomas que o personagem domina. Com arma proficiente, soma o bônus de proficiência no ataque; armadura sem proficiência dá desvantagem e impede magias (p. 145).",
+  "Equipamento": "O que o personagem carrega: armadura, escudo, kits, itens mágicos. Os itens do dia a dia também ficam na aba Notas → Itens.",
+  "Personalidade": "Traços, ideais, vínculos e defeitos: interpretar por eles rende Inspiração (p. 124-126).",
 };
 
 /* termos que, ditos na narração, ganham a explicação (palavra -> chave do GLOSSARIO) */
@@ -102,3 +140,4 @@ const TERMOS = {
   "cobertura": "Cobertura", "Percepção passiva": "Percepção passiva", "ritual": "Ritual",
 };
 for (const k of ["Força", "Destreza", "Constituição", "Inteligência", "Sabedoria", "Carisma"]) TERMOS[k] = k;
+for (const k of ["Atletismo", "Acrobacia", "Furtividade", "Arcanismo", "Investigação", "Religião", "Adestrar Animais", "Intuição", "Medicina", "Sobrevivência", "Atuação", "Enganação", "Intimidação", "Persuasão"]) TERMOS[k] = k;   /* perícias ditas na narração */

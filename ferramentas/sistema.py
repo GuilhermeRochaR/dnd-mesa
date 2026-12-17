@@ -58,10 +58,11 @@ VOCABULARIO = ("Dungeons & Dragons, Mestre, d20, vantagem, desvantagem, Classe d
 
 # trilha sonora: climas (uma pasta cada em ferramentas/trilha/) e a reserva de quem estiver vazio
 CLIMAS = ("calmo", "cidade", "natureza", "misterio", "tensao", "combate", "medo", "sagrado", "ritual", "triste",
-          "horror")
+          "horror", "taverna", "masmorra", "viagem", "chefe", "vitoria")
 RESERVA_TRILHA = {"combate": "tensao", "horror": "medo", "medo": "tensao", "tensao": "misterio",
                   "ritual": "misterio", "sagrado": "calmo", "cidade": "calmo", "natureza": "calmo",
-                  "triste": "calmo"}
+                  "triste": "calmo", "taverna": "cidade", "masmorra": "tensao", "viagem": "natureza",
+                  "chefe": "combate", "vitoria": "calmo"}
 CLIMA_INICIAL = "cidade"
 
 # criação de personagem conversando com o Mestre

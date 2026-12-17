@@ -6,7 +6,8 @@
      lerRolagens(texto)        a saída do rolar.py -> rolagens
      NOMES_ROL, infoRolagem(r), pecasRolagem(r), classeDado(r, v, extra), formaDado(r, v), rotuloFace(r, v, extra),
      faceAleatoria(r, v, extra), resultadoRolagem(r)   como cada rolagem aparece e cai na mesa
-   Ajudantes do motor: esc, attr, D (explicação do glossário), pontos, caixas, semPag. */
+   Ajudantes do motor: esc, attr, D (explicação do glossário), L (verbete do livro, buscado ao passar o mouse),
+   pontos, caixas, semPag. */
 
 const SISTEMA = {
   mesa: "Mesa de D&D",
@@ -39,6 +40,93 @@ function marcasMorte(m) {
     <span class="bolas ok">${c(m.sucessos || 0, "on")}</span><span class="bolas ko">${c(m.falhas || 0, "on")}</span></div>`;
 }
 
+/* "Inspiração de Bardo (3/3 por descanso longo)" -> nome, usos 3 de 3 e quando voltam */
+function separarUsos(nome) {
+  const m = String(nome || "").match(/^(.*?)\s*\(([^)]*?)(\d+)\s*\/\s*(\d+)([^)]*)\)\s*$/);
+  if (!m) return { nome: String(nome || "").trim() };
+  const resto = (m[2] + " " + m[5]).replace(/\s+/g, " ").trim();
+  return { nome: m[1].trim(), atual: +m[3], max: +m[4], recarga: resto.replace(/^(pontos de \S+|usos?)\s*/i, "").replace(/^por /, "") ,
+           rotulo: (resto.match(/^(pontos de \S+|usos?)/i) || [])[1] || "" };
+}
+function pipsUsos(u) {
+  if (!u.max) return "";
+  const pips = Array.from({ length: Math.min(u.max, 12) }, (_, i) => `<span class="${i < u.atual ? "on" : ""}"></span>`).join("");
+  return `<span class="usos"${D("Usos", `${u.rotulo ? u.rotulo + ": " : ""}${u.atual} de ${u.max}${u.recarga ? " · volta(m) " + (/descanso/i.test(u.recarga) ? "no " : "") + u.recarga : ""}`)}>${pips}<small>${u.atual}/${u.max}${
+    u.recarga ? " · " + esc(u.recarga.replace(/^(no |por )/, "")) : ""}</small></span>`;
+}
+function caracteristicaHtml(c) {
+  const bruto = c["Característica"] || Object.values(c)[0] || "";
+  const u = separarUsos(bruto), origem = c["Origem"] || "";
+  const dOrigem = D(origem) || D(/talento/i.test(origem) ? "Talento" : /ra[çc]a/i.test(origem) ? "Raça" : "Características de classe");
+  return `<div class="hab"${L(u.nome, "", c["Efeito"] || "")}><div class="hab-topo"><b>${esc(u.nome)}</b>${
+      origem ? ` <span class="suave origem"${dOrigem}>${esc(origem)}</span>` : ""}${pipsUsos(u)}</div>
+    ${c["Efeito"] ? `<div class="efeito">${esc(c["Efeito"])}</div>` : ""}</div>`;
+}
+
+/* arma: como se usa (ataque, dano) e o que cada propriedade faz */
+function dicaArma(a) {
+  const props = String(a["Propriedades"] || "").split(/\s*,\s*/).filter(Boolean).map(p => {
+    const nome = p.replace(/\s*[\d(].*$/, "").trim(), k = nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase();
+    const g = GLOSSARIO[k === "Alcance" ? "Alcance (arma)" : k];
+    return g ? `• ${p}: ${g}` : "";
+  }).filter(Boolean);
+  const dano = a["Dano"] && a["Dano"] !== "0" ? `dano ${a["Dano"]}${a["Tipo"] ? " " + a["Tipo"] : ""}` : `dano ${a["Dano"] || "—"}${a["Tipo"] ? " " + a["Tipo"] : ""}`;
+  return [`Ataque: d20 ${a["Ataque"] || ""} contra a CA do alvo; se acertar, ${dano}.`, ...props].join("\n");
+}
+
+/* bônus da perícia = modificador do atributo + proficiência (◆ especialização: proficiência em dobro) */
+const ATR_ABREV = { car: "Carisma", "for": "Força", des: "Destreza", con: "Constituição", int: "Inteligência", sab: "Sabedoria" };
+function contaPericia(f, p) {
+  const nomeAtr = ATR_ABREV[(p["Atributo"] || "").trim().toLowerCase().slice(0, 3)] || "";
+  const atr = (f.atributos || []).find(a => a.nome === nomeAtr);
+  if (!atr) return "";
+  const prof = (p["Prof"] || "").trim(), pb = f.proficiencia || 0;
+  const partes = [`${nomeAtr} ${sinalN(atr.mod)}`];
+  if (prof === "E") partes.push(`especialização ${sinalN(2 * pb)} (proficiência em dobro)`);
+  else if (prof) partes.push(`proficiência ${sinalN(pb)}`);
+  return `Seu bônus: ${p["Bônus"] || sinalN(atr.mod + (prof === "E" ? 2 * pb : prof ? pb : 0))} = ${partes.join(" + ")}${prof ? "" : " (sem proficiência)"}.`;
+}
+
+/* magias agrupadas por nível (truques; 1º nível com os espaços ao lado), cada uma com etiquetas e o efeito embaixo */
+const ETQ_MAGIA = /^(\d+([,.]\d+)?\s*m|toque|pessoal|a[çc][ãa]o b[ôo]nus|1 a[çc][ãa]o|a[çc][ãa]o|rea[çc][ãa]o|concentra[çc][ãa]o|ritual|\d+\s*(min|minutos?|h|horas?|rodadas?)|instant[âa]nea|auto|cone .*|linha .*|esfera .*|cubo .*)$/i;
+function partesMagia(notas) {
+  const etq = [], txt = [];
+  for (const seg of String(notas || "").split(/\s*;\s*/)) {
+    const pedacos = seg.split(/\s*,\s*/);
+    if (pedacos.every(x => ETQ_MAGIA.test(x.trim()))) etq.push(...pedacos.map(x => x.trim()).filter(Boolean));
+    else if (seg.trim()) txt.push(seg.trim());
+  }
+  return { etq, efeito: txt.join("; ") };
+}
+function nivelMagia(n) {
+  const s = String(n || "").trim();
+  if (/^0|truque/i.test(s)) return 0;
+  const m = s.match(/\d+/); return m ? +m[0] : 99;
+}
+function magiaHtml(mg) {
+  const lista = (mg.lista || []).filter(x => x["Magia"]);
+  const niveis = [...new Set(lista.map(x => nivelMagia(x["Nível"])).concat((mg.espacos || []).map(e => +e.nivel)))].sort((a, b) => a - b);
+  const espacoDo = n => (mg.espacos || []).find(e => +e.nivel === n);
+  return `<div class="bloco"><h3${D("Conjuração")}>Magia</h3>
+    <div class="derivados">${[!semNada(mg.atributo) && `<span${D("Atributo de conjuração")}>Atributo <b>${esc(mg.atributo)}</b></span>`,
+      !semNada(mg.cd) && `<span${D("CD de resistência de magia")}>CD <b>${esc(mg.cd)}</b></span>`,
+      !semNada(mg.ataque) && `<span${D("Ataque mágico")}>Ataque <b>${esc(mg.ataque)}</b></span>`].filter(Boolean).join("")}</div>
+    ${niveis.map(n => {
+      const doNivel = lista.filter(x => nivelMagia(x["Nível"]) === n), e = espacoDo(n);
+      if (!doNivel.length && !e) return "";
+      const titulo = n === 0 ? `<span${D("Truque")}>Truques</span> <small>à vontade</small>` : n === 99 ? "Outras" : `<span${D("Espaços de magia", `Magias de ${n}º nível: cada uma gasta um espaço de ${n}º nível ou maior.`)}>${n}º nível</span>`;
+      const esp = e ? `<span class="esp" data-k="esp:${e.nivel}" data-v="${e.atual}/${e.max}"${D("Espaços de magia", `${e.atual} de ${e.max} espaços de ${n}º nível sobrando`)}>${
+        Array.from({ length: e.max }, (_, i) => `<span class="${i < e.atual ? "on" : ""}"></span>`).join("")}<small>${e.atual}/${e.max}</small></span>` : "";
+      return `<div class="mg-nivel"><h4>${titulo}${esp}</h4>${doNivel.map(x => {
+        const p = partesMagia(x["Notas"]);
+        return `<div class="magia"${L(x["Magia"], "magia", x["Notas"] || "")}><div class="mg-topo"><b>${esc(x["Magia"])}</b>${
+          p.etq.length ? `<span class="mg-etqs">${p.etq.map(t => `<i class="mg-etq">${esc(t)}</i>`).join("")}</span>` : ""}</div>${
+          p.efeito ? `<div class="mg-efeito">${esc(p.efeito)}</div>` : ""}</div>`;
+      }).join("")}</div>`;
+    }).join("")}
+  </div>`;
+}
+
 function fichaHtml(f, cena) {
   const cab = Object.fromEntries(f.cabecalho);
   const pv = f.pv;
@@ -56,7 +144,7 @@ function fichaHtml(f, cena) {
   return `
     <h2>${esc(f.nome)}</h2>
     <div class="sub">${[
-      cab["Raça"] && `<span${D(cab["Raça"]) || D("Raça")}>${esc(cab["Raça"])}</span>`,
+      cab["Raça"] && `<span${D(cab["Raça"]) || D(cab["Raça"].replace(/\s*\(.*\)\s*$/, "")) || D("Raça")}>${esc(cab["Raça"])}</span>`,
       cab["Classe"] && `<span${D(cab["Classe"]) || D("Classe")}>${esc(cab["Classe"])}</span>`,
       cab["Nível"] && `<span${D("Nível")}>nível ${esc(cab["Nível"])}</span>`].filter(Boolean).join(" · ")}</div>
     <div class="sub">${[cab["Antecedente"] && `<span${D(cab["Antecedente"]) || D("Antecedente")}>${esc(cab["Antecedente"])}</span>`,
@@ -94,38 +182,25 @@ function fichaHtml(f, cena) {
 
     ${(f.ataques || []).length ? `<div class="bloco"><h3${D("Ataque")}>Ataques</h3>${f.ataques.map(a =>
       `<div class="arma" data-k="arma:${attr(a["Arma"] || "")}" data-v="${attr(Object.values(a).join("|"))}">
-        <div><b${D(a["Arma"] || "")}>${esc(a["Arma"] || "")}</b> <span class="bonus">${esc(a["Ataque"] || "")}</span></div>
+        <div><b${D(a["Arma"] || "", dicaArma(a))}>${esc(a["Arma"] || "")}</b> <span class="bonus"${D("Ataque")}>${esc(a["Ataque"] || "")}</span></div>
         <div class="suave">${[a["Dano"] && `dano <b class="dano">${esc(a["Dano"])}</b>${a["Tipo"] ? " " + esc(a["Tipo"]) : ""}`,
           a["Propriedades"] && esc(a["Propriedades"])].filter(Boolean).join(" · ")}</div></div>`).join("")}
       <div class="dica-frac"${D("Acerto crítico")}>20 natural = crítico (dados de dano em dobro) · 1 natural erra</div></div>` : ""}
 
-    ${temMagia ? `<div class="bloco"><h3${D("Conjuração")}>Magia</h3>
-      <div class="derivados">${[!semNada(mg.atributo) && `<span>${esc(mg.atributo)}</span>`,
-        !semNada(mg.cd) && `<span${D("CD de resistência de magia")}>CD <b>${esc(mg.cd)}</b></span>`,
-        !semNada(mg.ataque) && `<span${D("Ataque mágico")}>Ataque <b>${esc(mg.ataque)}</b></span>`].filter(Boolean).join("")}</div>
-      ${(mg.espacos || []).length ? `<div class="espacos"${D("Espaços de magia")}>${mg.espacos.map(e =>
-        `<div class="esp" data-k="esp:${e.nivel}" data-v="${e.atual}/${e.max}"><small>${e.nivel}º</small>${Array.from({ length: e.max }, (_, i) =>
-          `<span class="${i < e.atual ? "on" : ""}"></span>`).join("")}</div>`).join("")}</div>` : ""}
-      ${(mg.lista || []).filter(x => x["Magia"]).map(x => `<div class="magia"${D(x["Magia"], x["Notas"] || "")}><b>${esc(x["Magia"])}</b>
-        <span class="suave">${/^0|truque/i.test(x["Nível"] || "") ? "truque" : esc((x["Nível"] || "") + (/^\d+$/.test(x["Nível"] || "") ? "º" : ""))}${x["Notas"] ? " · " + esc(x["Notas"]) : ""}</span></div>`).join("")}
-    </div>` : ""}
+    ${temMagia ? magiaHtml(mg) : ""}
 
     ${pericias.length ? `<div class="bloco ${ocultarZeros ? "oculta-zero" : ""}" id="blocoHab"><h3${D("Perícias")}>Perícias
       <span class="alternar" id="altZeros">${ocultarZeros ? "mostrar todas" : SISTEMA.ocultarRotulo}</span></h3>
       <div class="pericias">${pericias.map(p => {
         const prof = (p["Prof"] || "").trim();
-        return `<div class="carac pericia ${prof ? "prof" : "zero"}" data-k="p:${attr(p["Perícia"])}" data-v="${attr(p["Bônus"] || "")}"${D(p["Perícia"])}>
+        return `<div class="carac pericia ${prof ? "prof" : "zero"}" data-k="p:${attr(p["Perícia"])}" data-v="${attr(p["Bônus"] || "")}"${D(p["Perícia"], contaPericia(f, p))}>
           <span>${prof ? `<i class="marca">${prof === "E" ? "◆" : "●"}</i>` : ""}${esc(p["Perícia"])} <small>${esc(p["Atributo"] || "")}</small></span><b>${esc(p["Bônus"] || "")}</b></div>`;
       }).join("")}</div></div>` : ""}
 
     ${(f.caracteristicas || []).length ? `<div class="bloco"><h3${D("Características de classe")}>Características</h3>
-      ${f.caracteristicas.map(c => {
-        const nome = c["Característica"] || Object.values(c)[0] || "";
-        return `<div class="hab"${D(nome, c["Efeito"] || "")}><div><b>${esc(nome)}</b> <span class="suave">${esc(c["Origem"] || "")}</span></div>
-          ${c["Efeito"] ? `<div class="efeito">${esc(c["Efeito"])}</div>` : ""}</div>`;
-      }).join("")}</div>` : ""}
+      ${f.caracteristicas.map(caracteristicaHtml).join("")}</div>` : ""}
 
-    ${Object.entries(f.extras || {}).map(([k, v]) => `<div class="bloco"><details><summary>${esc(k)}</summary><div class="txt">${esc(v)}</div></details></div>`).join("")}
+    ${Object.entries(f.extras || {}).map(([k, v]) => `<div class="bloco"><details><summary${D(k)}>${esc(k)}</summary><div class="txt">${esc(v)}</div></details></div>`).join("")}
   `;
 }
 

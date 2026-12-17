@@ -145,8 +145,11 @@ compra, acha, gasta, perde, entrega a um PdM ou tem furtado. Use o nome do perso
 py -3.12 ferramentas/itens.py dar "Thorin" "Poção de Cura" --desc "2d4+2 PV; uma ação"   (--qtd N)
 py -3.12 ferramentas/itens.py tirar "Thorin" "Tocha"                                       (--qtd N | --tudo)
 py -3.12 ferramentas/itens.py mover "Thorin" "Mercador Ilmo" "Bolsa de moedas"             (furto, troca, presente)
+py -3.12 ferramentas/itens.py largar "Thorin" "Tocha" --onde "corredor da cripta"            (fica no chão, até alguém pegar)
+py -3.12 ferramentas/itens.py pegar "Thorin" "Tocha"                                          (pega o que estava no chão)
 py -3.12 ferramentas/itens.py --listar [--de "Thorin"]
 ```
+Ao dar um item, acrescente `--explica "..."`: em 1 a 3 frases, o que ele é, como se usa nas regras (ação, dano, bônus, cura) e o que significa na história. É o que o jogador lê no ⓘ do item; sem ela, a mesa escreve uma sozinha. Cada item também ganha uma arte (a interface cuida disso) que vai junto quando ele muda de dono: por isso, para furto, troca ou presente use `mover` (não `tirar` + `dar`), e para o que foi largado use `largar`/`pegar` (o `--listar --de chão` mostra o que ficou no chão).
 Só registre o que importa (armas, munição, poções, kits, chaves, mapas, itens mágicos, cartas), não cada moeda
 (o dinheiro fica na ficha, linha "Dinheiro"). Armas também vão na tabela Ataques da ficha; armadura, escudo e itens mágicos em Equipamento.
 Furto: o ladrão declara (de preferência numa ação privada), você pede o teste (Destreza (Prestidigitação) contra a
@@ -238,11 +241,14 @@ Quando a mensagem começa com `[MODO GRUPO · Rodada N]`, há vários jogadores 
 ## Trilha sonora
 
 Música de fundo em loop: `ferramentas/trilha.py` (faixas do jogador em `ferramentas/trilha/<clima>/`; veja o LEIA-ME lá).
-Climas: calmo, cidade, natureza, misterio, tensao, combate, medo, sagrado, ritual, triste, horror.
+Climas: calmo, cidade, natureza, misterio, tensao, combate, medo, sagrado, ritual, triste, horror, taverna, masmorra,
+viagem, chefe, vitoria.
 A cada resposta narrativa em que o clima da cena **mudar**, rode em segundo plano
 `py -3.12 ferramentas/trilha.py <clima>` (repetir o mesmo clima não reinicia a música; pasta vazia usa reserva ou silêncio).
-Use **cidade** em tavernas e mercados; **natureza** na estrada e na floresta; **misterio** em ruínas e enigmas;
-**tensao** na masmorra; **combate** nas lutas; **sagrado** em templos e curas; **ritual** em magia arcana e cultos;
+Use **taverna** em tavernas, estalagens e festas; **cidade** em ruas, mercados e castelos; **viagem** na estrada e em
+jornadas longas; **natureza** na floresta e no acampamento; **misterio** em ruínas e enigmas; **masmorra** em masmorras,
+cavernas e criptas; **tensao** quando o perigo está perto; **combate** nas lutas; **chefe** na luta contra o vilão, o
+dragão ou o chefe da masmorra; **vitoria** logo depois de uma grande vitória ou missão cumprida (por uma cena); **sagrado** em templos e curas; **ritual** em magia arcana e cultos;
 **horror** diante de mortos-vivos, demônios, aberrações e do mal antigo (um beholder, um lich).
 Ao abrir, continuar ou começar uma campanha, a mesa já põe para tocar o último clima dela (ou cidade, numa
 campanha nova): no início da sessão, só rode `trilha.py` se a cena de abertura pedir outro clima.
@@ -257,6 +263,7 @@ O texto chega transcrito e pode ter erros de reconhecimento (nomes, palavras tro
 interprete pelo sentido; só pergunte se a dúvida mudar o que o personagem faz.
 ## Fim de cena e fim de sessão
 
+- **Lugar ou hora mudaram** (viagem, outra sala, outra cidade, horas que passaram), mesmo no meio da cena: na mesma resposta, rode em segundo plano `py -3.12 ferramentas/cena.py --tempo "Dia 3, ~meio-dia" --local "Estrada para Phandalin" --luz "sol forte, poeira"` (só os campos que mudaram). É o que aparece no topo da interface; não espere o fim da cena.
 - **Fim de cena:** atualize `estado-atual.md` e, se mudou algo, `npcs.md`, `locais.md`, `pontas-soltas.md`.
 - **Fim de sessão** (quando o jogador disser "vamos parar"/"fim da sessão"):
   1. Escreva `campanha/sessoes/sessao-NN.md`: o que aconteceu, tesouros, decisões, consequências pendentes.
