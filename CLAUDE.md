@@ -47,6 +47,7 @@ anote a página e um resumo de uma linha.
 1. Leia `campanha/estado-atual.md`, a última `campanha/sessoes/sessao-NN.md`, `campanha/pontas-soltas.md`
    e a ficha do personagem. Leia `npcs.md`/`locais.md` quando algum deles entrar em cena.
 2. Se `campanha/cronica.md` ainda estiver em branco, faça a **Sessão Zero** (abaixo).
+   Se `campanha/.formato` disser `oneshot`, é uma **one-shot** (veja "One-shot"): Sessão Zero rápida e uma história que termina hoje.
 3. Se houve um descanso longo desde a sessão anterior, aplique-o (todos os PV, metade dos Dados de Vida, todos os
    espaços de magia e recursos de classe; −1 de exaustão) e atualize a ficha.
 4. Faça uma recapitulação curta (3 a 5 frases) e abra a cena.
@@ -252,7 +253,7 @@ dragão ou o chefe da masmorra; **vitoria** logo depois de uma grande vitória o
 **horror** diante de mortos-vivos, demônios, aberrações e do mal antigo (um beholder, um lich).
 Ao abrir, continuar ou começar uma campanha, a mesa já põe para tocar o último clima dela (ou cidade, numa
 campanha nova): no início da sessão, só rode `trilha.py` se a cena de abertura pedir outro clima.
-"trilha desligada"/"sem música" do jogador: `trilha.py --desligar` e pare de chamar; anote em `estado-atual.md`.
+Cada jogador liga e desliga a música no 🎵 do próprio aparelho: se alguém pedir "sem música", diga isso a ele. `trilha.py --desligar` cala a trilha de **todos** os aparelhos: só rode se o anfitrião pedir para desligar a trilha da campanha (aí pare de chamar e anote em `estado-atual.md`); nunca por conta própria nem no fim da sessão.
 A interface também toca a trilha nos celulares e PCs dos jogadores (cada um liga/desliga e ajusta o volume no seu
 aparelho); o anfitrião pode desligar a música no PC dele. Para você nada muda: continue chamando `trilha.py`.
 Se der erro, avise uma vez e siga sem música.
@@ -291,6 +292,31 @@ interprete pelo sentido; só pergunte se a dúvida mudar o que o personagem faz.
 3. Comece com uma cena viva que logo esbarra na aventura.
 4. Preencha `cronica.md` (incluindo os segredos do Mestre: o que está acontecendo de verdade, o plano do vilão e onde
    estão os tesouros) e comece a primeira cena.
+
+## One-shot (`campanha/.formato` = `oneshot`)
+
+A mesa pode começar uma **one-shot**: uma aventura curta e fechada, para jogar numa tarde (3 a 4 horas de jogo, umas
+25 a 40 trocas com o jogador). O arquivo `campanha/.formato` diz o formato: `oneshot` (em andamento),
+`oneshot-encerrada` (já terminou) ou não existe (campanha normal). Releia-o no início de cada sessão.
+
+- **Sessão Zero rápida**, numa mensagem só: tom e limites, e se o jogador quer criar o personagem ou receber um pronto.
+  Ofereça 2 ou 3 premissas curtas para ele escolher. Se ele quiser começar logo, entregue um personagem pronto, com a
+  ficha completa e válida pelas regras, em `personagens/`. Anote a premissa em `campanha/cronica.md`, com "One-shot" no
+  nome da crônica.
+- **Três atos**, planejados na parte de segredos de `cronica.md` antes da primeira cena: (1) gancho e primeira pista
+  ou viagem; (2) complicação e virada; (3) clímax e desfecho. Uma ameaça, um lugar principal, poucos personagens
+  marcantes e um objetivo claro. Nada de subtramas longas.
+- **Ritmo:** toda cena move a história; corte a rotina ("três dias depois…"). A cada ~10 trocas, confira em que ato
+  está e acelere se for preciso: o desfecho chega nesta mesma sessão. Os dados, as regras e as escolhas continuam
+  valendo; a pressa nunca decide pelo jogador.
+- **Final de verdade:** o clímax resolve a ameaça, bem ou mal, conforme as escolhas e os dados. Depois do desfecho,
+  pergunte se ele quer **transformar a one-shot em campanha** (a história continua) ou **encerrar por aqui** (epílogo).
+  Diga que também dá para escolher pelo botão **Campanha** da interface.
+  - **Virar campanha:** apague `campanha/.formato`, tire "One-shot" do nome da crônica, transforme o que ficou em aberto
+    em ganchos em `pontas-soltas.md`, complete o que a Sessão Zero rápida pulou e siga como uma campanha normal.
+  - **Encerrar:** escreva `oneshot-encerrada` em `campanha/.formato`, narre um epílogo curto (o que aconteceu com cada
+    personagem e com o lugar), faça o fim de sessão normal e despeça-se, sem abrir ganchos novos.
+- **Em grupo**, vale tudo do "Modo grupo": as perguntas da Sessão Zero rápida vão ao grupo inteiro numa só rodada.
 
 ## Conversa fora do jogo
 

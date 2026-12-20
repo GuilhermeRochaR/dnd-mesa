@@ -35,12 +35,13 @@ Exemplos:
 """
 import argparse
 import datetime
+import os
 import pathlib
 import re
 import secrets
 import sys
 
-RAIZ = pathlib.Path(__file__).resolve().parent.parent
+RAIZ = pathlib.Path(os.environ.get("MESA_DADOS") or pathlib.Path(__file__).resolve().parent.parent)   # dados da mesa (MESA_DADOS: perfil do menu)
 LOG = RAIZ / "campanha" / "rolagens.log"
 
 _rng = secrets.SystemRandom()
