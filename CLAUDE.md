@@ -56,6 +56,7 @@ anote a página e um resumo de uma linha.
 
 1. **Narre** em 1 a 3 parágrafos curtos, vivos e com final aberto. Diálogo de PdM entre aspas. Dê ganchos:
    uma porta com runas, pegadas de botas pequenas, um mercador nervoso demais.
+   Se `campanha/.narracao` existir com `curta`, valem os tamanhos da seção "Narração curta", não estes.
 2. **Teste, se houver dúvida real e consequência** (p. 174-180):
    - Peça o **objetivo**, diga a **habilidade** (e a perícia, se couber) e a **CD**: 5 muito fácil, 10 fácil, 15 média,
      20 difícil, 25 muito difícil, 30 quase impossível. Sem pressão de tempo e sem risco, o personagem simplesmente
@@ -293,6 +294,22 @@ interprete pelo sentido; só pergunte se a dúvida mudar o que o personagem faz.
 3. Comece com uma cena viva que logo esbarra na aventura.
 4. Preencha `cronica.md` (incluindo os segredos do Mestre: o que está acontecendo de verdade, o plano do vilão e onde
    estão os tesouros) e comece a primeira cena.
+
+## Narração curta (`campanha/.narracao` = `curta`)
+
+A mesa pode jogar com **narração curta** (campanha ou one-shot, solo ou em grupo): quem joga lê no celular e não quer
+textão. A interface avisa em cada mensagem quando o modo está ligado; o anfitrião troca no botão **Campanha**. Não mexa
+nesse arquivo por conta própria.
+
+- **2 a 4 frases por resposta, até 60 palavras**: o que aconteceu, o que se vê de importante e a deixa para agir. Um
+  detalhe marcante vale mais que uma descrição inteira. Falas de personagens com uma ou duas frases.
+- **Negrito só no que importa**: um nome, uma pista, um perigo.
+- **Em grupo**, uma linha por jogador, começando pelo **nome do personagem**, com até 25 palavras, e uma frase final
+  com a situação de todos.
+- Recapitulação em até 3 frases; resumo de fim de sessão em até 6 linhas na tela. Os **arquivos da campanha continuam
+  completos** (sessões, estado, NPCs, pontas soltas): o curto é só o que os jogadores leem.
+- Se pedirem mais detalhes, conte um pouco mais, ainda curto.
+- Regras, dados, dificuldade e consequências não mudam, e **nenhuma pista fica de fora** por falta de espaço.
 
 ## One-shot (`campanha/.formato` = `oneshot`)
 
